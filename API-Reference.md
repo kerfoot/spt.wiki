@@ -3,7 +3,7 @@
 2 classes, **[Dbd]()** and **[DbdGroup]()** form the core of the toolbox.  These 2 classes implement data structures with properties and methods for maniuplating, exporting and visualizing raw data file contents.  These classes also serve as inputs to additional functions for processing and visualizing the datasets.
 
 ###[bin/]()###
-------------
+
 + [binner]() - bin data columns into equally spaced intervals.
 + [datenum2epoch]() - convert Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values to unix timestamps.
 + [dir2cell]() - create a list of fully-qualified pathnames from a [dir.m] structured array.
@@ -15,16 +15,15 @@
 + [split]() - split a string on whitespace or other delimiter.
 
 ###[classes/]()###
-----------------
+
 + [Dbd]() - class to represent a single [Slocum](http://www.webbresearch.com/slocumglider.aspx) glider native data file. 
 + [DbdGroup]() - class for aggregating individual **Dbd** instances into deployment data sets.
 + [GTrajectoryNc]()
 
 ###[export/]()###
----------------
 
 ###[navigation/]()###
--------------------
+
 + [course2ll]()
 + [dd2dm]() - convert a gps coordinate from decimal degrees to decimal minutes.
 + [deg2rad]() - convert an angular measurement from degrees to radians.
@@ -38,11 +37,11 @@
 + [rad2nm]() - convert a distance, measured in radians, to nautical miles.
 
 ###[proc/]()###
--------------
+
 + [dbds2DbdGroup]() - create [Dbd]() instances from a list of native glider data files and aggregate them into a [DbdGroup]() instance.
 
 ###[util/]()###
--------------
+
 + [addDbdCtdSensors]() - calculate and add derived sensors from raw glider CTD sensors.
 + [calculate_glider_salinity]()
 + [convertDbdGps]()
@@ -53,5 +52,5 @@
 + [sortDbds]()
 
 ###[vis/]()###
-------------
+
 + [plotDbdGroupCrossSection]()
