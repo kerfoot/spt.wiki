@@ -2,7 +2,7 @@
 
 2 classes, **[Dbd]()** and **[DbdGroup]()** form the core of the toolbox.  These 2 classes implement data structures with properties and methods for maniuplating, exporting and visualizing raw data file contents.  These classes also serve as inputs to additional functions for processing and visualizing the datasets.
 
-###[bin/](https://github.com/kerfoot/spt/wiki/bin-)###
+###[bin/](https://github.com/kerfoot/spt/wiki/bin)###
 
 + [binner]() - bin data columns into equally spaced intervals.
 + [datenum2epoch]() - convert Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values to unix timestamps.
