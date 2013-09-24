@@ -14,3 +14,21 @@ Background
 
 Installation
 ------------
+Clone the toolbox or [download](https://github.com/kerfoot/spt/archive/master.zip) the current version as a zip file.  The toolbox has the following directory structure, located under 
+**./slocum/matlab/spt** :
+
+    bin/
+        General purpose routines for date conversions, file operations, etc.
+    classes/
+        Class definitions
+    export/
+        Routines for exporting glider data to various file formats
+    navigation/
+        Routines for calculating GPS units conversion, great circle distance calculations, etc.
+    README.md
+    proc/
+        Routines for loading individual data files into Dbd and DbdGroup instances
+    util/
+        Routines for manipulating glider data
+    vis/
+        Plotting routines
