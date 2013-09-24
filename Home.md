@@ -6,7 +6,7 @@ Resources
 ---------
 + [Background](https://github.com/kerfoot/spt/wiki/_preview#background)
 + [Installation](https://github.com/kerfoot/spt/wiki/_preview#installation)
-+ [API Reference]()
++ [API Reference](https://github.com/kerfoot/spt/wiki/API-Reference)
 + [Examples]()
 
 Background
