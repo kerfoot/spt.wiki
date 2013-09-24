@@ -2,7 +2,7 @@
 
 2 classes, **[Dbd]()** and **[DbdGroup]()** form the core of the toolbox.  These 2 classes implement data structures with properties and methods for maniuplating, exporting and visualizing raw data file contents.  These classes also serve as inputs to additional functions for processing and visualizing the datasets.
 
-###[bin/]()###
+###[bin/](https://github.com/kerfoot/spt/wiki/bin-)###
 
 + [binner]() - bin data columns into equally spaced intervals.
 + [datenum2epoch]() - convert Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values to unix timestamps.
@@ -14,15 +14,15 @@
 + [shiftTimeSeries]() - shift a values of a time-series forward or backward in time.
 + [split]() - split a string on whitespace or other delimiter.
 
-###[classes/]()###
+###[classes/](https://github.com/kerfoot/spt/wiki/classes)###
 
 + [Dbd]() - class to represent a single [Slocum](http://www.webbresearch.com/slocumglider.aspx) glider native data file. 
 + [DbdGroup]() - class for aggregating individual **Dbd** instances into deployment data sets.
 + [GTrajectoryNc]()
 
-###[export/]()###
+###[export/](https://github.com/kerfoot/spt/wiki/export)###
 
-###[navigation/]()###
+###[navigation/](https://github.com/kerfoot/spt/wiki/navigation)###
 
 + [course2ll]()
 + [dd2dm]() - convert a gps coordinate from decimal degrees to decimal minutes.
@@ -36,11 +36,11 @@
 + [rad2deg]() - convert an angular measurement from radians to degrees.
 + [rad2nm]() - convert a distance, measured in radians, to nautical miles.
 
-###[proc/]()###
+###[proc/](https://github.com/kerfoot/spt/wiki/proc)###
 
 + [dbds2DbdGroup]() - create [Dbd]() instances from a list of native glider data files and aggregate them into a [DbdGroup]() instance.
 
-###[util/]()###
+###[util/](https://github.com/kerfoot/spt/wiki/util)###
 
 + [addDbdCtdSensors]() - calculate and add derived sensors from raw glider CTD sensors.
 + [calculate_glider_salinity]()
@@ -51,6 +51,6 @@
 + [prioritizeDbds]()
 + [sortDbds]()
 
-###[vis/]()###
+###[vis/](https://github.com/kerfoot/spt/wiki/vis)###
 
 + [plotDbdGroupCrossSection]()
