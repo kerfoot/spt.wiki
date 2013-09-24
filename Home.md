@@ -4,8 +4,8 @@
 
 Resources
 ---------
-+ [Background](https://github.com/kerfoot/spt/wiki/_preview#background)
-+ [Installation](https://github.com/kerfoot/spt/wiki/_preview#installation)
++ [Background](https://github.com/kerfoot/spt/wiki/#background)
++ [Installation](https://github.com/kerfoot/spt/wiki/#installation)
 + [API Reference](https://github.com/kerfoot/spt/wiki/API-Reference)
 + [Examples]()
 
