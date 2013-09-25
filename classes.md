@@ -8,10 +8,11 @@ Create an instance of the __Dbd__ class for the specified file, which can be eit
 + __'dupsensors'__ : logical value specifying whether to include (true) or exclude (false) duplicate sensors.
 + __'excludesensors'__ : cell array of sensor names or regular expressions patterns for excluding sensors from the instance.
 
-__DbdGroup__(dbd_file_list[, 'dupsensors', LOGICAL, 'sensors', SENSOR_LIST, 'excludesensors', SENSOR_LIST])
+[__DbdGroup__](classes#dbdgroup)(dbd_file_list[, 'dupsensors', LOGICAL, 'sensors', SENSOR_LIST, 'excludesensors', SENSOR_LIST])
 
 Examples
 --------
 
-##dbd##
+###Dbd###
  
+###DbdGroup###
