@@ -6,7 +6,7 @@
 
 + [binner]() - bin data columns into equally spaced intervals.
 + [datenum2epoch]() - convert Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values to unix timestamps.
-+ [dir2cell]() - create a list of fully-qualified pathnames from a [dir.m] structured array.
++ [dir2cell]() - create a list of fully-qualified pathnames from a [dir.m](http://www.mathworks.com/help/matlab/ref/dir.html) structured array.
 + [epoch2datenum]() - convert unix timestamps to Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values.
 + [fillMissingValues]() - fill missing values in an array using interpolation.
 + [interpTimeSeries]() - interpolate missing values of a time-series.
