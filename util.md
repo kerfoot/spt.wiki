@@ -2,24 +2,24 @@
 
 Slocum glider data utility functions.
 
-[__addCtdSensors__](util#addDbdCtdSensors)(Dbd | DbdGroup[,])
+[__addCtdSensors__](util#addctdsensors)(Dbd | DbdGroup[,])
 
 __Options:__
 + __'dupsensors'__ : logical value specifying whether to include (true) or exclude (false) duplicate sensors.
 + __'includesensors'__ : cell array of sensor names to include in the instance.
 + __'excludesensors'__ : cell array of sensor names __or__ regular expressions patterns for excluding sensors from the instance.
 
-[__addTrackDistance__](util#addTrackDistance)(Dbd | DbdGroup[, 'lat_sensor', STRING, 'lonsensor', STRING])
+[__addTrackDistance__](util#addtrackdistance)(Dbd | DbdGroup[, 'lat_sensor', STRING, 'lonsensor', STRING])
 
 [__calculate_glider_salinity__](util#calculate_glider_salinity)(conductivity, temperature, depth)
 
-[__convertGps__](util#convertDbdGps)([,])
+[__convertGps__](util#convertgps)([,])
 
-[__filterYoExtrema__](util#filterYoExtrema)([,])
+[__filterYoExtrema__](util#filteryoextrema)([,])
 
-[__findYoExtrema__](util#findYoExtrema)([,])
+[__findYoExtrema__](util#findyoextrema)([,])
 
-[__listDbds__](util#listDbds)([,'dir', STRING, 'ext', STRING])
+[__listDbds__](util#listdbds)([,'dir', STRING, 'ext', STRING])
 
 Returns a cell array of fully-qualified renamed ( __glider_yyyy_ddd_mmm_sss__ ) Slocum glider data files (*dbd.m, *ebd.m, *mbd.m, *nbd.m, *sbd.m, *tbd.m) in the current working directory.  File are sorted in chronological order.
 
