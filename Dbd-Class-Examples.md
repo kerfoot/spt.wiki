@@ -3,13 +3,13 @@
 Discussion and examples for creating and working with [Dbd](https://github.com/kerfoot/spt/wiki/API-Reference#classes) instances using the [Slocum Power Tools](https://github.com/kerfoot/spt) toolbox. 
 
 ###Contents###
-+ [Background](https://github.com/kerfoot/spt/wiki/_preview#background)
-+ [Overview](https://github.com/kerfoot/spt/wiki/_preview#overview)
-+ [Examples & Discussion](https://github.com/kerfoot/spt/wiki/_preview#examples--discussion)
-+ [Dbd Class Properties](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-properties)
-+ [Dbd Class Methods for Modifying the Instance](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-methods-for-modifying-the-instance)
-+ [Dbd Class Methods for Exporting Sensor Data](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-methods-for-exporting-sensor-data)
-+ [Dbd Class Methods for Exporting Sensor Data](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-methods-for-visualizing-the-underlying-dataset)
++ [Background](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#background)
++ [Overview](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#overview)
++ [Examples & Discussion](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#examples--discussion)
++ [Dbd Class Properties](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#dbd-class-properties)
++ [Dbd Class Methods for Modifying the Instance](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#dbd-class-methods-for-modifying-the-instance)
++ [Dbd Class Methods for Exporting Sensor Data](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#dbd-class-methods-for-exporting-sensor-data)
++ [Dbd Class Methods for Exporting Sensor Data](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#dbd-class-methods-for-visualizing-the-underlying-dataset)
 
 ###Background###
 The Slocum underwater glider is a versatile __autonomous underwater vehicle (AUV)__ that has become a key component of ocean observing systems.  This versatility, however, presents significant challenges for data management as the content of the gathered data sets can vary widely from deployment to deployment and depend upon the glider's configuration, sensor payload and software configuration. 
