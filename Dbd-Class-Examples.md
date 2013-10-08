@@ -108,3 +108,28 @@ Instances of the __Dbd__ class have the following properties (properties in bold
 + __fillGps__ : string specifying the interpolation method to be used when interpolating measured GPS positions.  Default is __none__, meaning that no interpolation is performed on missing pressures/depths.  Method must be a valid [interp1.m](http://www.mathworks.com/help/matlab/ref/interp1.html) method.  The data set must contain at least one indexed profile bounded by measured GPS positions in order to perform the interpolation.
 + hasBoundingGps : logical scalar specifying whether the data set contains at least one indexed profile bounded by measured GPS positions.  If this value is false, GPS positions will not be interpolated.
 + __scratch__ : empty array that can be used to store external data, state, etc,.
+
+####Dbd Class Methods for Modifying the Instance####
+
+Instances of the __Dbd__ class have the following methods that may be used to modify the properties of the instance or the underlying dataset:
+
++ __addSensor__ : add new sensor data, under the specified sensor name and specify (optional) the units.
++ __deleteSensor__ : remove the sensor(s) contained the specified sensor_list from the Dbd instance.  Optionally, you may replace the sensor_list with the 'regexp' option and a cell array of regular expressions to match against.
+
+Type 'help Dbd.method' to get a detailed description of the arguments passed to each method and the resulting behavior.
+
+####Dbd Class Methods for Exporting Sensor Data####
+
+Instances of the __Dbd__ class have the following methods that may be used to export sensor data:
+
++ __averageProfiles__ : Calculate the downcast, upcast and total means and standard deviations for 
+  the specified sensor.  The profiles are binned to 1 meter depth prior to
+  performing the statistical analysis.
++ __toArray__ : export sensor data to an MxN array.
++ __toDbdStruct__ : export the dataset to a structured array with associated metadata.
++ __toGrid2d__ : export sensor data to a 2-D array suitable for contour or surface plotting.
++ __toGrid3d__ : export sensor data to a 3-D array suitable for contour or surface plotting.
++ __toProfiles__ : export the dataset to a structured array containing individual profiles.
++ __toStruct__ : export the dataset to a structured array mapping sensor names to sensor data.
+
+Type 'help Dbd.method' to get a detailed description of the arguments passed to each method, options and return values.
