@@ -2,6 +2,15 @@
 
 Discussion and examples for creating and working with [Dbd](https://github.com/kerfoot/spt/wiki/API-Reference#classes) instances using the [Slocum Power Tools](https://github.com/kerfoot/spt) toolbox. 
 
+###Contents###
++ [Background](https://github.com/kerfoot/spt/wiki/_preview#background)
++ [Overview](https://github.com/kerfoot/spt/wiki/_preview#overview)
++ [Examples & Discussion](https://github.com/kerfoot/spt/wiki/_preview#examples--discussion)
++ [Dbd Class Properties](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-properties)
++ [Dbd Class Methods for Modifying the Instance](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-methods-for-modifying-the-instance)
++ [Dbd Class Methods for Exporting Sensor Data](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-methods-for-exporting-sensor-data)
++ [Dbd Class Methods for Exporting Sensor Data](https://github.com/kerfoot/spt/wiki/_preview#dbd-class-methods-for-visualizing-the-underlying-dataset)
+
 ###Background###
 The Slocum underwater glider is a versatile __autonomous underwater vehicle (AUV)__ that has become a key component of ocean observing systems.  This versatility, however, presents significant challenges for data management as the content of the gathered data sets can vary widely from deployment to deployment and depend upon the glider's configuration, sensor payload and software configuration. 
 
@@ -131,5 +140,17 @@ Instances of the __Dbd__ class have the following methods that may be used to ex
 + __toGrid3d__ : export sensor data to a 3-D array suitable for contour or surface plotting.
 + __toProfiles__ : export the dataset to a structured array containing individual profiles.
 + __toStruct__ : export the dataset to a structured array mapping sensor names to sensor data.
+
+Type 'help Dbd.method' to get a detailed description of the arguments passed to each method, options and return values.
+
+####Dbd Class Methods for Visualizing the Underlying Dataset####
+
+Instances of the __Dbd__ class have the following methods that may be used to visualize the underlying dataset:
+
++ __plotProfiles__ : display a clickable image of indexed sensor profile data.
++ __plotSampleMap__ : display a map of the raw glider sensor sampling frequency independent of the selected timestamp.
++ __plotSensorMap__ : display a map of the raw glider sensor sampling frequency that has been timestamped with the __Dbd.timestampSensor__ .  This routine is handy for visualizing the time dependence/sensor alignment.
++ __plotXY__ : display a plot of sensor X vs sensor Y.
++ __plotYo__ : display a plot of the yo (time-depth series) using __Dbd.timestampSensor__ and __Dbd.depthSensor__ .
 
 Type 'help Dbd.method' to get a detailed description of the arguments passed to each method, options and return values.
