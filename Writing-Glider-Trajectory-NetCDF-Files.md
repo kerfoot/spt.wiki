@@ -1,6 +1,6 @@
 > [Wiki](https://github.com/kerfoot/spt/wiki) ▸ [Cookbook](https://github.com/kerfoot/spt/wiki/cookbook) ▸ **Trajectory NetCDF Files**
 
-Discussion and examples for preparing and writing glider NetCDF trajectory files for submission to the United States National Glider Data Assembly Center using the [Slocum Power Tools](https://github.com/kerfoot/spt) toolbox. 
+Discussion and examples for preparing and writing glider [Trajectory NetCDF](https://github.com/IOOSProfilingGliders/Real-Time-File-Format?source=cr) files for submission to the United States National Glider Data Assembly Center using the [Slocum Power Tools](https://github.com/kerfoot/spt) toolbox. 
 
 ###Background###
 The __Dbd__ and __DbdGroup__ classes are the base classes used for loading and preparing glider datasets for export to [Trajectory NetCDF](https://github.com/IOOSProfilingGliders/Real-Time-File-Format?source=cr) files.  Routines for performing the export to __NetCDF__ are located here:
@@ -139,4 +139,3 @@ I typically create the __DbdGroup__ instance using __dbds2DbdGroup.m__, passing 
           hasBoundingGps: [11x1 logical]
              newSegments: {11x1 cell}
                  scratch: []
-
