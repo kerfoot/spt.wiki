@@ -10,71 +10,89 @@ Let's get a list of native Slocum glider files:
     
     ans =
     
-    /tmp/deployments/2013/ru28-391/ascii/queue
+    /tmp/deployments/2013/ru29-374/ascii/sbd
     
-    >> ls -lh
-    total 2.3M
-    -rw-r--r-- 1 kerfoot scott 378K Sep 30 03:25 ru28_2013_272_1_0_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 396K Sep 30 14:55 ru28_2013_272_1_10_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 3.4K Sep 30 05:40 ru28_2013_272_1_1_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 368K Sep 30 05:40 ru28_2013_272_1_2_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 3.5K Sep 30 10:25 ru28_2013_272_1_3_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 377K Sep 30 10:25 ru28_2013_272_1_4_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 2.6K Sep 30 10:25 ru28_2013_272_1_5_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 378K Sep 30 10:25 ru28_2013_272_1_6_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 3.4K Sep 30 12:40 ru28_2013_272_1_7_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 387K Sep 30 12:40 ru28_2013_272_1_8_sbd.dat
-    -rw-r--r-- 1 kerfoot scott 3.5K Sep 30 14:55 ru28_2013_272_1_9_sbd.dat
-        
     >> dbds = listDbds('ext', 'dat')
     
     dbds = 
     
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_0_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_1_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_2_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_3_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_4_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_5_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_6_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_7_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_8_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_9_sbd.dat'
-        '/tmp/deployments/2013/ru28-391/ascii/queue/ru28_2013_272_1_10_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_0_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_1_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_4_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_5_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_6_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_7_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_8_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_9_sbd.dat'
+        '/tmp/deployments/2013/ru29-374/ascii/sbd/ru29_2013_270_3_10_sbd.dat'
+    
+    >> 
 
 There are 2 ways to create a new instance of the __DbdGroup__ class:
 
 + Using the [DbdGroup](https://github.com/kerfoot/spt/blob/master/classes/%40DbdGroup/DbdGroup.m) constructor
 + Creating and customizing a __DbdGroup__ instance using [dbds2DbdGroup](https://github.com/kerfoot/spt/wiki/API-Reference#classes)
 
-While manually creating an instance of the __DbdGroup__ class is perfectly acceptable, the function [dbds2DbdGroup.m](https://github.com/kerfoot/spt/wiki/API-Reference#classes) has a number of options for customizing each instance of the [Dbd]() class before adding to the __DbdGroup__ class.  Let's see how to create an instance of the __DbdGroup__ class manually:
+While manually creating an instance of the __DbdGroup__ class is perfectly valid, the function [dbds2DbdGroup.m](https://github.com/kerfoot/spt/wiki/API-Reference#classes) has a number of options for customizing each instance of the [Dbd]() class before adding to the __DbdGroup__ class.  Let's see how to create an instance of the __DbdGroup__ class manually.  This is done by feeding the list of raw glider data files to the [DbdGroup](https://github.com/kerfoot/spt/blob/master/classes/%40DbdGroup/DbdGroup.m) contructor:
 
     >> dgroup = DbdGroup(dbds)
     
     dgroup = 
     
     Properties:
-                segments: {11x1 cell}
-             sourceFiles: {11x1 cell}
-                   bytes: [11x1 double]
-                    rows: [11x1 double]
-        timestampSensors: {11x1 cell}
-            depthSensors: {11x1 cell}
-              startTimes: {11x1 cell}
-                endTimes: {11x1 cell}
-           startDatenums: [11x1 double]
-             endDatenums: [11x1 double]
-                 sensors: {74x1 cell}
+                segments: {9x1 cell}
+             sourceFiles: {9x1 cell}
+                   bytes: [9x1 double]
+                    rows: [9x1 double]
+        timestampSensors: {9x1 cell}
+            depthSensors: {9x1 cell}
+              startTimes: {9x1 cell}
+                endTimes: {9x1 cell}
+           startDatenums: [9x1 double]
+             endDatenums: [9x1 double]
+                 sensors: {76x1 cell}
              sensorUnits: [1x1 struct]
-             numProfiles: [11x1 double]
-                    dbds: [1x11 Dbd]
-          hasBoundingGps: [11x1 logical]
-             newSegments: {11x1 cell}
+             numProfiles: [9x1 double]
+                    dbds: [1x9 Dbd]
+          hasBoundingGps: [9x1 logical]
+             newSegments: {9x1 cell}
                  scratch: []
     
-We've created an instance of the __DbdGroup__ class using the default timestamp and depth sensor selection for each __Dbd__ instance.
+We've created an instance of the __DbdGroup__ class that contains 10 __Dbd__ instances, one for each of the specified input files.  Default timestamp and depth sensors were selected for each __Dbd__ instance:
 
-I typically create the __DbdGroup__ instance using __dbds2DbdGroup.m__, passing the following options:
+    >> dgroup.timestampSensors
+    
+    ans = 
+    
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+    
+    >> dgroup.depthSensors
+    
+    ans = 
+    
+        'drv_m_pressure'
+        'drv_m_pressure'
+        'drv_m_pressure'
+        'drv_m_pressure'
+        'drv_m_pressure'
+        'drv_m_pressure'
+        'drv_m_pressure'
+        'drv_m_pressure'
+        'drv_m_pressure'
+
+The selection of these default sensors is taken from the list of available sensors in __Dbd.dbdTimestampSensors__ and __Dbd.dbdDepthSensors__ .
+
+I typically create the __DbdGroup__ instance using __dbds2DbdGroup.m__ .  This function is a wrapper around the __DbdGroup__ class and allows me to pass a number of options to be applied to each __Dbd__ instance as well as the resulting __DbdGroup__ instance.  
+
+Here's how I normally call it:
 
     >> % Create an empty instance of the DbdGroup class
     >> dgroup = DbdGroup()
@@ -103,8 +121,8 @@ I typically create the __DbdGroup__ instance using __dbds2DbdGroup.m__, passing 
     >> dbds2DbdGroup(dbds,...
             dgroup,...
             'deletesource', false,...
-            'timestampsensor', {'drv_sci_m_present_time', 'm_present_time'},...
-            'depthsensor', {'drv_sci_water_pressure'},...
+            'timestampsensor', {'drv_sci_m_present_time', 'drv_m_present_time_datenum'},...
+            'depthsensor', {'drv_sci_water_pressure', 'm_depth'},...
             'dbddir', '/tmp/deployments/2013/ru28-391/Dbd');
     
     >> dgroup
@@ -112,20 +130,37 @@ I typically create the __DbdGroup__ instance using __dbds2DbdGroup.m__, passing 
         dgroup = 
         
             Properties:
-                segments: {11x1 cell}
-             sourceFiles: {11x1 cell}
-                   bytes: [11x1 double]
-                    rows: [11x1 double]
-        timestampSensors: {11x1 cell}
-            depthSensors: {11x1 cell}
-              startTimes: {11x1 cell}
-                endTimes: {11x1 cell}
-           startDatenums: [11x1 double]
-             endDatenums: [11x1 double]
-                 sensors: {83x1 cell}
+                segments: {9x1 cell}
+             sourceFiles: {9x1 cell}
+                   bytes: [9x1 double]
+                    rows: [9x1 double]
+        timestampSensors: {9x1 cell}
+            depthSensors: {9x1 cell}
+              startTimes: {9x1 cell}
+                endTimes: {9x1 cell}
+           startDatenums: [9x1 double]
+             endDatenums: [9x1 double]
+                 sensors: {85x1 cell}
              sensorUnits: [1x1 struct]
-             numProfiles: [11x1 double]
-                    dbds: [1x11 Dbd]
-          hasBoundingGps: [11x1 logical]
-             newSegments: {11x1 cell}
+             numProfiles: [9x1 double]
+                    dbds: [1x9 Dbd]
+          hasBoundingGps: [9x1 logical]
+             newSegments: {9x1 cell}
                  scratch: []
+
+A complete write up on creating __DbdGroup__ instances using the dbds2DbdGroup function is available [here](https://github.com/kerfoot/spt/wiki/Creating-DbdGroup-Instances-using-dbds2DbdGroup), but I'll briefly explain the function arguments and options:
+
++ __dbds__ : cell array of native glider data files to process.
++ __dgroup__ : empty instance of the __DbdGroup__ to which the __Dbd__ instances will be added.
++ __'deletesource', false__ : set this option to false to prevent deletion of the original data files once each instance has been created.  Default is false.  Set to true to delete the files.
++ __'timestampsensor', {'drv_sci_m_present_time', 'drv_m_present_time_datenum'}__ : specify a cell array, in priority order, of the sensors to choose as the __Dbd.timestampSensor__ .  If the instance contains none of these sensors, a default is chosen.
++ __'depthsensor', {'drv_sci_water_pressure', 'm_depth'}__ : specify a cell array, in priority order, of the sensors to choose as the __Dbd.depthSensor__ .  If the instance contains none of these sensors, a default is chosen.
++ __'dbddir', '/tmp/deployments/2013/ru28-391/Dbd'__ : specifies an existing directory to save each __Dbd__ instance to.
+
+####DbdGroup Class Properties####
+
+Instances of the __DbdGroup__ class have many of the following [properties](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#dbd-class-properties) correspond to the properties of the [Dbd](https://github.com/kerfoot/spt/blob/master/classes/%40Dbd/Dbd.m) class, although many of them are plural (i.e.: DbdGroup.timestampSensors vs. Dbd.timestampSensor).  The following new properties are also available:
+
++ __dbds__ : array containing the individual __Dbd__ instances.  You may [access](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#dbd-class-properties) the individual __Dbd__ instances by specifying an element index corresponding to the __Dbd__ instance.
++ __newSegments__ : cell array containing the list of new segments added to the __DbdGroup__ :
+
