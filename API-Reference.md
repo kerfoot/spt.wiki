@@ -4,53 +4,53 @@
 
 ###[bin/](https://github.com/kerfoot/spt/wiki/bin)###
 
-+ [binner]() - bin data columns into equally spaced intervals.
-+ [datenum2epoch]() - convert Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values to unix timestamps.
-+ [dir2cell]() - create a list of fully-qualified pathnames from a [dir.m](http://www.mathworks.com/help/matlab/ref/dir.html) structured array.
-+ [epoch2datenum]() - convert unix timestamps to Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values.
-+ [fillMissingValues]() - fill missing values in an array using interpolation.
-+ [interpTimeSeries]() - interpolate missing values of a time-series.
-+ [pmsmooth]() - home-brewed version of Matlab's [smooth.m](http://www.mathworks.com/help/curvefit/smooth.html) function, which is part of the [Curve Fitting](http://www.mathworks.com/help/curvefit/index.html) toolbox.
-+ [shiftTimeSeries]() - shift a values of a time-series forward or backward in time.
-+ [split]() - split a string on whitespace or other delimiter.
++ __binner__ - bin data columns into equally spaced intervals.
++ __datenum2epoch__ - convert Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values to unix timestamps.
++ __dir2cell__ - create a list of fully-qualified pathnames from a [dir.m](http://www.mathworks.com/help/matlab/ref/dir.html) structured array.
++ __epoch2datenum__ - convert unix timestamps to Matlab [datenum.m](http://www.mathworks.com/help/matlab/ref/datenum.html) values.
++ __fillMissingValues__ - fill missing values in an array using interpolation.
++ __filterYoExtrema__ - filter the indexed profiles returned by __findYoExtrema__ based on a depth, number of points and timespan.
++ __gliderCTP2Salinity__ - calculate salinity from conductivity, temperature and pressure.
++ __interpTimeSeries__ - interpolate missing values of a time-series.
++ __listDbds__ - return a list of fully qualified paths of all glider segment .m files in the current direcotry.
++ __pmsmooth__ - home-brewed version of Matlab's [smooth.m](http://www.mathworks.com/help/curvefit/smooth.html) function, which is part of the [Curve Fitting](http://www.mathworks.com/help/curvefit/index.html) toolbox.
++ __prioritizeDbds__ - sort a list of glider segment data files by segment, then by file type.
++ __shiftTimeSeries__ - shift a values of a time-series forward or backward in time.
++ __split__ - split a string on whitespace or other delimiter.
++ __sortDbds__ - sort a list of glider segment data files in ascending chronological order.
 
 ###[classes/](https://github.com/kerfoot/spt/wiki/classes)###
 
-+ [Dbd]() - class to represent a single [Slocum](http://www.webbresearch.com/slocumglider.aspx) glider native data file. 
-+ [DbdGroup]() - class for aggregating individual **Dbd** instances into deployment data sets.
-+ [GTrajectoryNc]()
++ __Dbd__ - class to represent a single [Slocum](http://www.webbresearch.com/slocumglider.aspx) glider native data file. 
++ __DbdGroup__ - class for aggregating individual **Dbd** instances into deployment data sets.
++ __GTrajectoryNc__
 
 ###[export/](https://github.com/kerfoot/spt/wiki/export)###
 
 ###[navigation/](https://github.com/kerfoot/spt/wiki/navigation)###
 
-+ [course2ll]()
-+ [dd2dm]() - convert a gps coordinate from decimal degrees to decimal minutes.
-+ [deg2rad]() - convert an angular measurement from degrees to radians.
-+ [dm2dd]() - convert a gps coordinate from decimal minutes to decimal degrees.
-+ [gcdist]() - calculate the greate circle distance between 2 gps positions.
-+ [km2nm]() - convert a distance, measured in kilometers, to nautical miles.
-+ [ll2course]()
-+ [nm2km]() - convert a distance, measured in nautical miles, to kilometers.
-+ [nm2rad]() - convert a distance, measured in nautical miles, to radians.
-+ [rad2deg]() - convert an angular measurement from radians to degrees.
-+ [rad2nm]() - convert a distance, measured in radians, to nautical miles.
++ __course2ll__
++ __dd2dm__ - convert a gps coordinate from decimal degrees to decimal minutes.
++ __deg2rad__ - convert an angular measurement from degrees to radians.
++ __dm2dd__ - convert a gps coordinate from decimal minutes to decimal degrees.
++ __gcdist__ - calculate the greate circle distance between 2 gps positions.
++ __km2nm__ - convert a distance, measured in kilometers, to nautical miles.
++ __ll2course__
++ __nm2km__ - convert a distance, measured in nautical miles, to kilometers.
++ __nm2rad__ - convert a distance, measured in nautical miles, to radians.
++ __rad2deg__ - convert an angular measurement from radians to degrees.
++ __rad2nm__ - convert a distance, measured in radians, to nautical miles.
 
 ###[proc/](https://github.com/kerfoot/spt/wiki/proc)###
 
-+ [dbds2DbdGroup]() - create [Dbd]() instances from a list of native glider data files and aggregate them into a [DbdGroup]() instance.
++ __dbds2DbdGroup__ - create [Dbd]() instances from a list of native glider data files and aggregate them into a [DbdGroup]() instance.
 
 ###[util/](https://github.com/kerfoot/spt/wiki/util)###
 
-+ [addDbdCtdSensors]() - calculate and add derived sensors from raw glider CTD sensors.
-+ [calculate_glider_salinity]()
-+ [convertDbdGps]()
-+ [filterYoExtrema]()
-+ [findYoExtrema]()
-+ [listDbds]()
-+ [prioritizeDbds]()
-+ [sortDbds]()
++ __addTrackDistance__ -
++ __addCtdSensors__ - calculate and add derived sensors from raw glider CTD sensors.
++ __convertGps__
 
 ###[vis/](https://github.com/kerfoot/spt/wiki/vis)###
 
-+ [plotDbdGroupCrossSection]()
++ __plotDbdGroupCrossSection__
