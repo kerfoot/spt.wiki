@@ -1,1 +1,1 @@
-> [Wiki](https://github.com/kerfoot/spt/wiki) ▸ [Cookbook](https://github.com/kerfoot/spt/wiki/cookbook) ▸ **Creating DbdGroup Instances using dbds2DbdGroup**
+> [Wiki](https://github.com/kerfoot/spt/wiki) ▸ [Cookbook](https://github.com/kerfoot/spt/wiki/cookbook) ▸ **Creating DbdGroup Instances Using dbds2DbdGroup**
