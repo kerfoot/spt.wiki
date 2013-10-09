@@ -23,19 +23,20 @@
 
 + __Dbd__ - class to represent a single [Slocum](http://www.webbresearch.com/slocumglider.aspx) glider native data file. 
 + __DbdGroup__ - class for aggregating individual **Dbd** instances into deployment data sets.
-+ __GTrajectoryNc__
++ __GTrajectoryNc__ - generic class for writing [IOOS trajectory NetCDF](https://github.com/IOOSProfilingGliders/Real-Time-File-Format?source=cr) files.
 
 ###[export/](https://github.com/kerfoot/spt/wiki/export)###
 
 ###[navigation/](https://github.com/kerfoot/spt/wiki/navigation)###
 
-+ __course2ll__
++ __course2ll__ - calculate a waypoint a specified distance and heading away from a start fix
 + __dd2dm__ - convert a gps coordinate from decimal degrees to decimal minutes.
 + __deg2rad__ - convert an angular measurement from degrees to radians.
 + __dm2dd__ - convert a gps coordinate from decimal minutes to decimal degrees.
 + __gcdist__ - calculate the greate circle distance between 2 gps positions.
 + __km2nm__ - convert a distance, measured in kilometers, to nautical miles.
-+ __ll2course__
++ __ll2course__ - calculate the compass direction between consecutive points contained in the
+  input array (along the great circle), measured in degrees true north.
 + __nm2km__ - convert a distance, measured in nautical miles, to kilometers.
 + __nm2rad__ - convert a distance, measured in nautical miles, to radians.
 + __rad2deg__ - convert an angular measurement from radians to degrees.
@@ -47,10 +48,10 @@
 
 ###[util/](https://github.com/kerfoot/spt/wiki/util)###
 
-+ __addTrackDistance__ -
++ __addTrackDistance__ - calculate and add the distance along track to the __Dbd__ or __DbdGroup__ instance
 + __addCtdSensors__ - calculate and add derived sensors from raw glider CTD sensors.
-+ __convertGps__
++ __convertGps__ - convert __m_gps_lat__ and __m_gps_lon__ to decimal degrees and add to the __Dbd__ or __DbdGroup__ instance as new sensors.
 
 ###[vis/](https://github.com/kerfoot/spt/wiki/vis)###
 
-+ __plotDbdGroupCrossSection__
++ __plotDbdGroupCrossSection__ - plot a time-series scatter cross-section plot of sensor versus depth.
