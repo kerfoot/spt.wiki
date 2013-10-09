@@ -164,3 +164,20 @@ Instances of the __DbdGroup__ class have many of the following [properties](http
 + __dbds__ : array containing the individual __Dbd__ instances.  You may [access](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#dbd-class-properties) the individual __Dbd__ instances by specifying an element index corresponding to the __Dbd__ instance.
 + __newSegments__ : cell array containing the list of new segments added to the __DbdGroup__ :
 
+####DbdGroup Class Methods####
+
+Instances of the __DbdGroup__ class have many of the same methods that are available in the __Dbd__ class, but operate on the entire data set:
+
++ __addSensor__ : add a new sensor to __all__ of the __Dbd__ instances contained in the __DbdGroup.dbds__ .  The length of the sensor data array must be equal to the sum of __DbdGroup.rows__ .
++ __deleteSensor__ : remove the sensor, if it exists, from each of the __Dbd__ instances.  
++ __toArray__
++ __toDbdStruct__
++ __toGrid2d__ 
++ __toGrid3d__
++ __toProfiles__
++ __toStruct__
+
+__DbdGroup__ class instances also contain 2 additional methods for removing and adding new __Dbd__ instances:
+
++ __addDbd__ : adds the specified __Dbd__ instance to the group.  The segment name of the __Dbd__ instance is added to the __DbdGroup.newSegments__ property.
++ __removeDbd__ : removes the __Dbd__ instance, identified by __Dbd.segment__, from the __DbdGroup__ instances.  The segment name of the __Dbd__ instance is removed from the __DbdGroup.newSegments__ property, if it is found.
