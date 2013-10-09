@@ -143,7 +143,7 @@ Instances of the __Dbd__ class have the following methods that may be used to ex
 
 Type 'help Dbd.method' to get a detailed description of the arguments passed to each method, options and return values.
 
-####Dbd Class Methods for Visualizing the Underlying Dataset####
+####Dbd Class Visualization Methods####
 
 Instances of the __Dbd__ class have the following methods that may be used to visualize the underlying dataset:
 
