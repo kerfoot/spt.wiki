@@ -19,6 +19,10 @@
 + __split__ - split a string on whitespace or other delimiter.
 + __sortDbds__ - sort a list of glider segment data files in ascending chronological order.
 
+###[constants/](https://github.com/kerfoot/spt/wiki/constants)###
+
++ __flightControllerSensorRegexps__ - returns a cell array of regular expressions for removing sensors not directly related to scientific data analysis from a __Dbd__ or __DbdGroup__ instance using the __.deleteSensor('regexp', CELL_ARRAY)__ method.
+
 ###[classes/](https://github.com/kerfoot/spt/wiki/classes)###
 
 + __Dbd__ - class to represent a single [Slocum](http://www.webbresearch.com/slocumglider.aspx) glider native data file. 
