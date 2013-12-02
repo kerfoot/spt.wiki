@@ -21,6 +21,8 @@ Clone the toolbox or [download](https://github.com/kerfoot/spt/archive/master.zi
         General purpose routines for date conversions, file operations, etc.
     classes/
         Class definitions
+    constants/
+        Routines for returning constants (ie: regular expressions) used by the toolbox
     export/
         Routines for exporting glider data to various file formats
     navigation/
