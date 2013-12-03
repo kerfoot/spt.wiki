@@ -55,12 +55,106 @@ Create an instance of the [DbdGroup](https://github.com/kerfoot/spt/wiki/classes
              newSegments: {684x1 cell}
                  scratch: []
 
+With no options specified, the following processing steps are performed by [dbds2DbdGroup.m](https://github.com/kerfoot/spt/wiki/API-Reference#proc):
+
+1. An instance of the [Dbd](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples) class, containing all sensors in the raw data file, is created for each file.  Default timestamp and depth/pressure sensors are chosen from those available in __Dbd.dbdTimestampSensors__ and __Dbd.dbdDepthSensors__, respectively, with no interpolation.
+2. The __Dbd__ instance is added to a newly created instance of the [DbdGroup](https://github.com/kerfoot/spt/wiki/DbdGroup-Class-Examples) class.
+
+Once all files have been processed and added to the __DbdGroup__, the following steps are performed:
+
+1. Derived CTD sensors ( __drv_sea_water_temperature__, __drv_sea_water_electrical_conductivity__, __drv_sea_water_salinity__, __drv_sea_water_density__, __drv_sea_water_potential_temperature__ and __drv_speed_of_sound_in_sea_water__ ) are added.
+2. __m_gps_lat__ and __m_gps_lon__, if present, are converted from decimal minutes to decimal degrees and added as new sensors __drv_m_gps_lat__ and __drv_m_gps_lon__, respectively.  Default values for each sensor (__69696969__) are removed from the __drv*__ sensors, but left in the original sensor arrays.
+3. The distance along track is calculated and added as the sensor __drv_distance_along_track__.
+
+There are many options available for __dbds2DbdGroup.m__:
+
+    >> help dbds2DbdGroup
+      dgroup = dbds2DbdGroup(dbd_list[,DbdGroup, varargin])
+     
+      Creates a new DbdGroup instance containing the Dbd instances created from
+      the files contained in dbd_list.  Default timestamp and depth sensors are
+      used.  The following measured/derived CTD sensors are added to the instance:
+     
+        'drv_sea_water_temperature'
+        'drv_sea_water_electrical_conductivity'
+        'drv_sea_water_salinity'
+        'drv_sea_water_density'
+        'drv_sea_water_potential_temperature'
+        'drv_speed_of_sound_in_sea_water'
+     
+      If a valid DbdGroup instance is specified as an optional second argument,
+      the Dbd instances are added to this DbdGroup.
+     
+      Options must be specified as name, value pairs:
+     
+        'sensors', [CELL ARRAY]
+            List of sensor names to include in each Dbd instance.
+     
+        'timestampsensor', [STRING or CELL ARRAY]
+            Sensor name to be used as the timestamp sensor, Dbd.timestampSensor, 
+            for each Dbd instance, if available.  If not available, a default
+            sensor is chosen automatically.
+     
+        'depthsensor', [STRING or CELL ARRAY]
+            Sensor name to be used as the depth sensor, Dbd.depthSensor, for each 
+            Dbd instance, if available.  If not available, a default sensor is 
+            chosen automatically.
+     
+        'convertgps', [LOGICAL]
+            Set to true to convert m_gps_lat and m_gps_lon to decimal degrees and
+            add as new sensors drv_m_gps_lat and drv_m_gps_lon.  Default is true.
+     
+        'replace', [LOGICAL]
+            Set to true to replace existing Dbd instances for which the size of 
+            the source data file has changed.  Default is true.
+     
+        'fillgps', [LOGICAL]
+            Set to true to linearly interpolate measured gps fixes and store the
+            values ('drv_longitude' and 'drv_latitude').  Interpolation is 
+            only performed on segments in which the segment is bound by a pre-dive
+            and post-dive gps fix, which is specified by the 'hasBoundingGps' 
+            property of the Dbd instance.  Default is true.
+     
+        'deletesource', [LOGICAL]
+            Set to true to delete the source data file after processing, 
+            regardless of whether a Dbd instance was added to the DbdGroup 
+            instance.  Default is false.
+     
+        'addctdsensors', [LOGICAL]
+            Set to false to prevent the addition of derived CTD parameters.
+     
+        'promintimespan', [NUMBER]
+            Number of seconds an indexed profile must span to be considered a
+            profile.  The default value is set when an instance of the Dbd
+            class is created.
+     
+        'promindepthspan', [NUMBER]
+            Number of meters an indexed profile must span to be considered a
+            profile.  The default value is set when an instance of the Dbd class 
+            is created.
+     
+        'promindepth', [NUMBER]
+            The minumum depth, in meters, that may be used when indexing profiles.
+            The default value is set when an instance of the Dbd class 
+            is created.
+     
+        'prominnumpoints', [NUMBER]
+            Minimum number of points that an indexed profile must contain to be
+            considered a profile.  The default value is set when an instance of 
+            the Dbd class is created.
+    
 ###Set Instance Timestamp & Depth Sensor###
 
 This [DbdGroup](https://github.com/kerfoot/spt/wiki/DbdGroup-Class-Examples) instance contains one [Dbd](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples) instance for each successfully processed native glider data file.  Default timestamp & depth sensors are chosen for each [Dbd](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples) instance, depending on the available sensors.  Since we're typically using these data structures for analyzing the scientific data sets, we'll set the timestamp and depth sensor for each __Dbd__ instance manually:
 
     dgroup.timestampSensors = 'drv_sci_m_present_time_datenum'
     dgroup.depthSensors = 'drv_sci_water_pressure'
+
+###Recommended DbdGroup Creation Usage###
+
+I typically use the following options with __dbds2DbdGroup.m__ when creating a new __DbdGroup__:
+
+    >> dgroup = dbds2DbdGroup(dbds, 'timestampsensor', 'drv_sci_m_present_time', 'depthsensor', 'sci_water_pressure')
 
 ###Remove Non-Essential Sensors###
 
