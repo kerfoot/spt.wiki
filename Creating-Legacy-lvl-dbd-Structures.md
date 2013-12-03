@@ -10,6 +10,8 @@ Let's outline the steps involved and then we'll walk through a real-world exampl
 4. Optionally, [remove](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#remove-non-essential-sensors) any non-essential sensors.
 5. [Export](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#export-the-dataset) the dataset to a [dbd structure](http://marine.rutgers.edu/~kerfoot/slocum/data/readme/#levels_description).
 
+You can also see my default usage for the __dbds2DbdGroup__ function to create a new __DbdGroup__ instance [here](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#recommended-dbdgroup-creation-usage).
+
 ###Get the File Listing###
     
     >> pwd
