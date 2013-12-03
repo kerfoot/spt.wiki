@@ -4,11 +4,11 @@ This recipe covers how to export the dataset contained in a [DbdGroup](https://g
 
 Let's outline the steps involved and then we'll walk through a real-world example:
 
-1. Get the list of native glider data files
-2. Create an instance of the [DbdGroup](https://github.com/kerfoot/spt/wiki/classes#dbdgroup) class.
-3. Set the instance timestamp ( __DbdGroup.timestampSensors__ ) and depth ( __DbdGroup.depthSensors__ ) properties.
-4. Optionally, remove any non-essential sensors.
-5. Export the dataset to a [dbd structure](http://marine.rutgers.edu/~kerfoot/slocum/data/readme/#levels_description)
+1. [Get](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#get-the-file-listing) the list of native glider data files.
+2. [Create](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#create-the-dbdgroup-instance) an instance of the [DbdGroup](https://github.com/kerfoot/spt/wiki/classes#dbdgroup) class.
+3.[Set](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#set-instance-timestamp--depth-sensor) the instance timestamp ( __DbdGroup.timestampSensors__ ) and depth ( __DbdGroup.depthSensors__ ) properties.
+4. Optionally, [remove](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#remove-non-essential-sensors) any non-essential sensors.
+5. [Export](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures#export-the-dataset) the dataset to a [dbd structure](http://marine.rutgers.edu/~kerfoot/slocum/data/readme/#levels_description).
 
 ###Get the File Listing###
     
