@@ -156,7 +156,7 @@ This [DbdGroup](https://github.com/kerfoot/spt/wiki/DbdGroup-Class-Examples) ins
 
 I typically use the following options with __dbds2DbdGroup.m__ when creating a new __DbdGroup__:
 
-    >> dgroup = dbds2DbdGroup(dbds, 'timestampsensor', 'drv_sci_m_present_time', 'depthsensor', 'sci_water_pressure')
+    >> dgroup = dbds2DbdGroup(dbds, 'timestampsensor', 'drv_sci_m_present_time', 'depthsensor', 'drv_sci_water_pressure')
 
 ###Remove Non-Essential Sensors###
 
