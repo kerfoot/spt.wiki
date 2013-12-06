@@ -4,8 +4,7 @@ So you've got a native Slocum glider data file and you'd like to start exploring
 
 1. [What sensors are contained in the file?](https://github.com/kerfoot/spt/wiki/_preview#glider-file-sensors)
 2. [How do timestamp and depth sensor selection affect data set integrity?](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class#timestamp-and-depth-sensor-selection)
-3. [Does the file contain profiles?](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class#file-metadata-profiles)
-4. [If the file contains profiles, how can I see what the water column looks like?](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class#visualizing-profiles)
+3. [Does the file contain profiles and, if they do, how can I see them?](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class#file-metadata-profiles)
 
 All of these questions (and many more) are easily answered using the [Dbd]() class.  Let's start answering the questions one by one.  First we need to load our data file and create an instance of the [Dbd]() class.  Let's get the list of files we want to explore:
 
@@ -215,8 +214,84 @@ Now, let's use science controller __timestmap__ and __depth__ sensors:
 Here's the plot:
 ![ru22-2013-271-0-0-sbd_yoProfile-science](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22-2013-271-0-0-sbd_yoProfile-science.png)
 
-It's very easy to see the differences resulting from these critical choices.
+These images provide a clear illustration of the significance of __timestamp__ and __depth__ sensor selection on the resulting data set.
 
 ###File Metadata: Profiles###
 
-###Visualizing Profiles###
+Since we ultimately want to look at water column properties, let's stick with our choices of __drv_sci_m_present_time__ and __drv_sci_water_pressure__ for __Dbd.timestampSensor__ and __Dbd.depthSensor__, respectively and start looking at profile data:
+
+    >> dbd
+    
+    dbd = 
+    
+      Dbd with properties:
+    
+                     glider: 'ru22'
+                    segment: 'ru22_2013_271_0_0'
+                 sourceFile: '/home/kerfoot/sandbox/glider/deployments-test/2013/ru22-397/ascii/sbd/ru22_2013_271_0_0_sbd.dat'
+             the8x3filename: '01270000'
+                   filetype: 'sbd'
+                      bytes: 545577
+                       rows: 1785
+                    sensors: {73x1 cell}
+                sensorUnits: [1x1 struct]
+               startDatenum: 735506.75751717
+                 endDatenum: 735506.889813181
+                  startTime: '2013-09-29 18:10:49'
+                    endTime: '2013-09-29 21:21:19'
+            timestampSensor: 'drv_sci_m_present_time_datenum'
+                depthSensor: 'drv_sci_water_pressure'
+        dbdTimestampSensors: {6x1 cell}
+            dbdDepthSensors: {4x1 cell}
+                profileInds: [14x2 double]
+                numProfiles: 14
+                  fillTimes: 'none'
+             proMinTimeSpan: 8
+            proMinNumPoints: 2
+                 fillDepths: 'none'
+                proMinDepth: 1
+            proMinDepthSpan: 2
+                    fillGps: 'none'
+             hasBoundingGps: 1
+                    scratch: []
+    
+The data file contains 14 profiles, with the row indices for the stop and start positions of these profiles are accessible via the __Dbd.profileInds__ property:
+
+    >> dbd.profileInds
+    
+    ans =
+    
+              65         182
+             182         276
+             334         453
+             453         554
+             585         708
+             708         798
+             830         957
+             957        1037
+            1066        1188
+            1188        1271
+            1299        1406
+            1406        1487
+            1517        1631
+            1631        1717
+
+Using the __Dbd.plotProfiles__ method, we can quickly create a plot of the temperature profiles:
+
+    >> dbd.plotProfiles('sci_water_temp');
+    
+    >> get(gcf, 'Tag')
+    
+    ans =
+    
+    ru22_2013_271_0_0_sci-water-temp_profiles
+    
+    >> print(gcf, '-dpng', '-r300', fullfile('/www/home/kerfoot/public_html/pub/git-images/Dbd', [get(gcf, 'Tag') '.png']))
+
+Here's the image that's created:
+
+![ru22_2013_271_0_0_sci-water-temp_profiles.png](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22_2013_271_0_0_sci-water-temp_profiles.png)
+
+The profiles are color coded using the jet colormap according to chronological order (blue -> green -> yellow -> orange -> red).  Clicking on a profile will highlight it and display basic profile metadata:
+
+![ru22_2013_271_0_0_sci-water-temp_profiles-metadata.png](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22_2013_271_0_0_sci-water-temp_profiles-metadata.png)
