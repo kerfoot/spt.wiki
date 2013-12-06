@@ -3,9 +3,9 @@
 So you've got a native Slocum glider data file and you'd like to start exploring the contents.  Some of the questions you may ask:
 
 1. [What sensors are contained in the file?](https://github.com/kerfoot/spt/wiki/_preview#glider-file-sensors)
-2. How do timestamp and depth sensor selection affect data set integrity?
-3. Does the file contain profiles?
-4. If the file contains profiles, how can I see what the water column looks like?
+2. [How do timestamp and depth sensor selection affect data set integrity?](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class#timestamp-and-depth-sensor-selection)
+3. [Does the file contain profiles?](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class#file-metadata-profiles)
+4. [If the file contains profiles, how can I see what the water column looks like?](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class#visualizing-profiles)
 
 All of these questions (and many more) are easily answered using the [Dbd]() class.  Let's start answering the questions one by one.  First we need to load our data file and create an instance of the [Dbd]() class.  Let's get the list of files we want to explore:
 
