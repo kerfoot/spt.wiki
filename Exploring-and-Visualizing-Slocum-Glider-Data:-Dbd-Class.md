@@ -216,3 +216,7 @@ Here's the plot:
 ![ru22-2013-271-0-0-sbd_yoProfile-science](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22-2013-271-0-0-sbd_yoProfile-science.png)
 
 It's very easy to see the differences resulting from these critical choices.
+
+###File Metadata: Profiles###
+
+###Visualizing Profiles###
