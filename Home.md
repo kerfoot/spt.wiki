@@ -15,7 +15,7 @@ Background
 Installation
 ------------
 Clone the toolbox or [download](https://github.com/kerfoot/spt/archive/master.zip) the current version as a zip file.  The toolbox has the following directory structure, located under 
-**./slocum/matlab/spt** :
+**./spt** :
 
     bin/
         General purpose routines for date conversions, file operations, etc.
