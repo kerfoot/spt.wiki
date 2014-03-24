@@ -9,7 +9,7 @@ Contents
 Introduction
 ============
 
-The core classes of the [SPT]https://github.com/kerfoot/spt() toolbox, __Dbd__ and __DbdGroup__, create instances of native Slocum glider data files from one of 2 types of files:
+The core classes of the [SPT](https://github.com/kerfoot/spt) toolbox, __Dbd__ and __DbdGroup__, create instances of native Slocum glider data files from one of 2 types of files:
 + __dba__: __dba__ data files are ascii data files decoded from the original binary data file and contain a header with file metadata.
 + __.m & .dat__: Pairs of segment data files used to facilitate the loading of the segment data using [Matlab](http://www.mathworks.com/products/matlab/).  The __.m__ file is a script file used to load the data stored in the __.dat__ sibling.  These file pairs are missing much of the metadata found in the __dbd__ header.
 
