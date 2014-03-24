@@ -1,15 +1,15 @@
 Contents
 ========
-1. [Introduction]()
-2. [Background]()
-3. [File Types]()
-4. [File Structure]()
-5. [Processing]()
+1. [Introduction](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer#introduction)
+2. [Background](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer#background)
+3. [File Types](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer#file-types)
+4. [File Structure](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer#file-structure)
+5. [Processing](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer#processing)
 
 Introduction
 ============
 
-The core classes of the [SPT]() toolbox, __Dbd__ and __DbdGroup__, create instances of native Slocum glider data files from one of 2 types of files:
+The core classes of the [SPT]https://github.com/kerfoot/spt() toolbox, __Dbd__ and __DbdGroup__, create instances of native Slocum glider data files from one of 2 types of files:
 + __dba__: __dba__ data files are ascii data files decoded from the original binary data file and contain a header with file metadata.
 + __.m & .dat__: Pairs of segment data files used to facilitate the loading of the segment data using [Matlab](http://www.mathworks.com/products/matlab/).  The __.m__ file is a script file used to load the data stored in the __.dat__ sibling.  These file pairs are missing much of the metadata found in the __dbd__ header.
 
