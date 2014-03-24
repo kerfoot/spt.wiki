@@ -1,5 +1,6 @@
 > [Wiki](https://github.com/kerfoot/spt/wiki) ▸ **Cookbook & Examples**
 
++ [Sloucm Glider Data File Primer](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer)
 + [Dbd Class](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples)
 + [DbdGroup Class](https://github.com/kerfoot/spt/wiki/DbdGroup-Class-Examples)
 + [Creating Legacy Dbd Data Structures](https://github.com/kerfoot/spt/wiki/Creating-Legacy-lvl-dbd-Structures)
