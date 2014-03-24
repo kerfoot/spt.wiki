@@ -12,6 +12,8 @@ Resources
 Background
 ----------
 
+Before diving into the toolbox, I __STRONGLY__ recommend you read the [Slocum Data File Primer](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer).  It contains an in-depth explanation of the native Slocum glider file types and examples on renaming, decoding, merging and filter the binary files to their ASCII equivalents.
+
 Installation
 ------------
 Clone the toolbox or [download](https://github.com/kerfoot/spt/archive/master.zip) the current version as a zip file.  The toolbox has the following directory structure, located under 
