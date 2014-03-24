@@ -31,7 +31,7 @@ The following is brief description of each of the __6__ file types created by a 
 
     04940000.sbd
 
-is the first segment (0000) of the 495th mission.  The mission number ranges from 0000 – 9999 and is sequentially assigned on the day that the mission begins. This number is not incremented until a new mission is started. The segment numbers also range from 0000 – 9999 and is incremented each time a new segment begins.  These 8.3-named files are typically renamed once they are transferred to shore.  The renamed file using a significantly more useful format, described below.
+is the first segment (0000) of the 495th (zero-based) mission.  The mission number ranges from 0000 – 9999 and is assigned on the day that the mission begins. This number is not incremented until a new mission is started. The segment number also ranges from 0000 – 9999 and is incremented each time a new segment begins.  These 8.3-named files are typically renamed once they are transferred to shore using a the __rename_dbd_files__ utility provide by TWRC.  The renamed file using a significantly more useful format, described below.
 
 + __dbd__: __dbd__ files contain the full-resolution sensor data gathered by the __flight__ controller.  The size of these files prohibits them from being transferred during a deployment, particuallarly if done over the Iridium satellite link.
 + __ebd__: __ebd__ files contain the full-resolution sensor data gathered by the __science__ controller.  As with the __dbd__ files, the size of these files prohibits real-time transfer to shore.
@@ -45,3 +45,146 @@ File Structure
 
 Processing
 ==========
+
+The following utilities are provided by TWRC for renaming, decoding, filtering and merging binary data files to their ascii equivalents:
+
+1. __rename_dbd_files__: renames to 8.3 filename to it's more informative format
+2. __dbd2asc__: decodes the 8.3 binary filename (requires the correct ASCII sensor list header) to it's ascii equivalent.  Result is printed to STDOUT.
+3. __dba_sensor_filter__: Takes the output of __dbd2asc__ and filters out any sensors not contained in the specified sensor list.  The sensor list is a list of whitespace delimited sensors to include.
+4. __dba_merge__: Merges 2 segment file pairs (ie: __dbd__ & __ebd__ or __sbd__ & __tbd__) by timestamp (__m_present_time__ and __sci_m_present_time__).
+5. __dba2_orig_matlab__: Takes the output of either __dbd2asc__ and __dbd_sensor_filter__ and writes a pair of files for importing into the Matlab programming environment.
+
+Recent versions of these utilities are available from the secure [TWRC site](https://datahost.webbresearch.com/).  I also host recent version for [linux](http://marine.rutgers.edu/~kerfoot/slocum/data/readme/wrc_exe/linux-bin/) and [windows](http://marine.rutgers.edu/~kerfoot/slocum/data/readme/wrc_exe/windoze-bin/) systems.
+
+These utilities are developed as unix-style utilities that can accept the output (STDOUT) from one utility as the input (STDIN) to the subsequent utility.  Let's take a look at how the utilities are used to convert binary data files.  
+
+###Renaming 8.3 Files###
+
+The following is an end to end example of renaming, decoding, merging and writing binary Slocum glider data file segment pairs to the merged ASCII equivalent.  I will also discuss the use of optional filters for modifying the contents of the resulting files and their final formats.
+
+Assuming we have 2 files, 00500000.EBD and 00500000.DBD, the 8.3 binary files are renamed to their full filename equivalents as follows:
+
+    kerfoot-lin: tmp > ~/bin/twrc/rename_dbd_files 00500000.[DE]BD
+    ru28-2013-197-5-0.dbd
+    ru28-2013-197-5-0.ebd
+
+The file is renamed according to the following conventions:
++ __ru28__: name of the glider
++ __2013__: year the mission was started
++ __197__: julian day (zero-based) on which the mission was started
++ __5__: sequential mission number (zero-based) started on day 197
++ __0__: sequential segment number (zero-based) of the current mission number
+
+The Dockserver application uses this utility internally to rename all files that have been completely transferred, but can also be used from the command line.
+
+###Binary to ASCII Decoding###
+
+The next step in this process is to decode each binary file to ASCII and, optionally, filter out unwanted sensors.  For __dbd__ & __ebd__ pairs, sensor filtering is often used as the majority of sensors are of no use in scientific analysis.  This must be done a per file basis and is done differently depending on whether the full file ascii header, used in the decoding, is contained in the file.  The presence or absence of this header is controlled by the __u_dbd_sensor_list_xmit_control__ (__dbd__ files) and __u_sci_dbd_sensor_list_xmit_control__ sensors.
+
+If the full ascii header is contained in the files, use the following to decode the ascii file and include all sensors in the file:
+
+    kerfoot-lin: tmp > ~/bin/twrc/dbd2asc ru28-2013-197-5-0.dbd > ru28-2013-197-5-0.dba
+
+An error will be returned if the full ASCII header was not contained in the file:
+
+    kerfoot-lin: tmp > ~/bin/twrc/dbd2asc ru28-2013-197-5-0.dbd
+    Error, ignoring: file:ru28-2013-197-5-0.dbd Can't open cache file ./cache/868d75a7.cac
+    Nothing to process!
+
+In this case, you can use the -c option with dbd2asc and specify the location of the header file:
+
+    kerfoot-lin: tmp > ~/bin/twrc/dbd2asc -c /home/coolgroup/gliderData/glider_cache ru28-2013-197-5-0.dbd > ru28-2013-197-5-0.dba
+
+Assuming the full header is in the original binary file, use of this option creates and write the header, for future use, in the specified directory.
+
+The resulting ASCII file, __ru28-2013-197-5-0.dba__, contains all of the __flight__ controller sensors and is __6.7 Mb__.  We can remove the majority of the useless (at least for scientific analysis purposes) sensors by piping the output of __dbd2asc__ to __dba_sensor_filter__, along with the list of sensors to include, before redirecting to the filename.  Here's how:
+
+    kerfoot-lin: tmp > ~/bin/twrc/dbd2asc -c /home/coolgroup/gliderData/glider_cache ru28-2013-197-5-0.dbd | ~/bin/twrc/dba_sensor_filter -f /home/coolgroup/auvs/auvMeta/standard_sensors.txt > ru28-2013-197-5-0.dba
+
+where /home/coolgroup/auvs/auvMeta/standard_sensors.txt contains the following list of sensors (comments begin with #):
+
+    # Always include this!
+    m_present_time
+    
+    # Tells us if the glider thinks it's at the surface
+    m_appear_to_be_at_surface
+    
+    # Steering parameters
+    m_fin
+    c_fin
+    m_pitch
+    c_pitch
+    m_roll
+    c_roll
+    m_heading
+    c_heading
+    
+    # Glider health
+    m_coulomb_amphr
+    m_battery
+    m_vacuum
+    
+    # Iridium parameters
+    m_iridium_call_num
+    m_iridium_signal_strength
+    m_iridium_redials
+    
+    # Depth parameters
+    m_depth
+    m_pressure
+    m_altitude
+    m_water_depth
+
+    # Depth-averaged currents
+    m_final_water_vx
+    m_final_water_vy
+    m_water_vx
+    m_water_vy
+    
+    # GPS sensors
+    c_wpt_lat
+    c_wpt_lon
+    m_gps_lat
+    m_gps_lon
+    m_lat
+    m_lon
+    m_gps_status
+    m_gps_full_status
+    
+    # Science sensors
+    sci_ctd41cp_timestamp
+    sci_m_present_time
+    m_science_clothesline_lag
+    
+    # CTD sensors
+    sci_water_pressure
+    sci_water_cond
+    sci_water_temp
+    
+    # GliderDOS version
+    x_software_ver
+
+This results in a file containing all of the sensors listed above (non-existent sensors are ignored) and has a size of __210 Kb__.
+
+After we've converted the corresponding __ebd__ file in the same manner:
+
+    kerfoot-lin: tmp > ~/bin/twrc/dbd2asc -c /home/coolgroup/gliderData/glider_cache ru28-2013-197-5-0.ebd | ~/bin/twrc/dba_sensor_filter -f /home/coolgroup/auvs/auvMeta/standard_sensors.txt > ru28-2013-197-5-0.eba
+
+We now need to merge the __dba__ & __eba__ pair into a single ASCII file using __dba_merge__:
+
+    kerfoot-lin: tmp > ~/bin/twrc/dba_merge ru28-2013-197-5-0.dba ru28-2013-197-5-0.eba > ru28-2013-197-5-0.deba
+
+This produces a single merged file, __ru28-2013-197-5-0.deba__, with a total file size of __914 Kb__.  This file is one of the 2 filetypes accepted by the __Dbd__ or __DbdGroup__ class:
+
+    >> dbd = Dbd('ru28-2013-197-5-0.deba')
+
+Producing the Matlab file pair discussed above is as easy as replacing the redirection with a pipe to __dba2_orig_matlab__:
+
+    kerfoot-lin: tmp > ~/bin/twrc/dba_merge ru28-2013-197-5-0.dba ru28-2013-197-5-0.eba | ~/bin/twrc/dba2_orig_matlab 
+    ru28_2013_197_5_0_sf_dbd.m
+
+Here, 2 files are produced, __ru28_2013_197_5_0_sf_dbd.m__ and __ru28_2013_197_5_0_sf_dbd.dat__.  This is the other file type accepted by the __Dbd__ or __DbdGroup__ class, but remember to specify the .m file, not the .dat sibling:
+
+    >> dbd = Dbd('ru28_2013_197_5_0_sf_dbd.m')
+
+I recommend using the __ru28-2013-197-5-0.deba__ file when creating instances of the __Dbd__ or __DbdGroup__ classes, not the Matlab "equivalents" as the __ru28-2013-197-5-0.deba__ contains the default masterdata sensor units, while the Matlab files do not contain these units, so a default of __nodim__ is used.
