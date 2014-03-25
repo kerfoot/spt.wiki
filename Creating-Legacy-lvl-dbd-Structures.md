@@ -1,6 +1,6 @@
 > [Wiki](https://github.com/kerfoot/spt/wiki) ▸ [Cookbook](https://github.com/kerfoot/spt/wiki/cookbook) ▸ **Creating Legacy lvl dbd Structures**
 
-This recipe covers how to export the dataset contained in a [DbdGroup](https://github.com/kerfoot/spt/wiki/classes#dbdgroup) to a legacy [level 0, 1 or 2 dbd data structure](http://marine.rutgers.edu/~kerfoot/slocum/data/readme/#levels_description).  The dbd data structure is the primary data structure used for automated real-time processing of RU-COOL glider fleet deployments.  We will be transitioning to the [SPT](https://github.com/kerfoot/spt) toolbox for future data management operations but I wanted to provide this example as I recognize that many graduate and under graduate students are more comfortable working with this data structure.
+This recipe covers how to export the dataset contained in a [DbdGroup](https://github.com/kerfoot/spt/wiki/classes#dbdgroup) to a legacy [level 0, 1 or 2 dbd data structure](http://marine.rutgers.edu/~kerfoot/slocum/data/readme/#levels_description).  The dbd data structure is the primary data structure used for automated real-time processing of RU-COOL glider fleet deployments.  We will be transitioning to the [SPT](https://github.com/kerfoot/spt) toolbox for future data management operations but I wanted to provide this example as I recognize that may be more comfortable working with this legacy data structure.
 
 Let's outline the steps involved and then we'll walk through a real-world example:
 
