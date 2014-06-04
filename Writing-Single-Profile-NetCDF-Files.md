@@ -94,7 +94,28 @@ Once we've got the data set loaded, we need to export it to a structured array u
         sci_water_pressure
         sci_water_temp
     
-The return value is a structured array in which each element of the array is a single profile from the deployment.
+The return value is a structured array in which each element of the array is a single profile from the deployment.  Each profile contains a metadata field:
+
+    >> pStruct(1).meta
+    
+    ans = 
+    
+                 glider: 'ru29'
+                segment: 'ru29_2013_313_2_0'
+             sourceFile: '/home/kerfoot/sandbox/glider/deployments-test/2013/ru29-401/ascii/queue/ru29_2013_313_2_0_sbd.dat'
+         the8x3filename: '01260000'
+        timestampSensor: 'drv_sci_m_present_time_datenum'
+            depthSensor: 'drv_sci_water_pressure'
+           startDatenum: 735548.595819052
+             endDatenum: 735548.59918617
+              startTime: '2013-11-10 14:17:58'
+                endTime: '2013-11-10 14:22:49'
+               minDepth: 9
+               maxDepth: 69.75
+                 lonLat: [-14.4442897142857 -7.86986685714286]
+              direction: 'd'
+
+The remaining fields are 1-D arrays containing all of the available sensors.  These fields will vary depending on the glider's science payload configuration.  Two fields (__time__ and __depth__) are always present and contain the values from the sensors specified in each __Dbd__ instance of the __DbdGroup.dbds__ array via the __Dbd.timestampSensor__ and __Dbd.depthSensor__, respectively.
 
 ##Mapping Glider Sensors to NetCDF Variables##
 
