@@ -1,10 +1,10 @@
 > [Wiki](https://github.com/kerfoot/spt/wiki) ▸ [Cookbook](https://github.com/kerfoot/spt/wiki/cookbook) ▸ **Writing Single Profile NetCDF Files**
 
 #Contents#
-+ [Loading Glider Data Sets]()
-+ [Mapping DbdGroup Sensors to NetCDF Variables]()
-+ [Writing Profile NetCDF Files]()
-+ [ERDDAP Catalog Configuration]()
++ [Loading Glider Data Sets](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#loading-glider-data-sets)
++ [Mapping Glider Sensors to NetCDF Variables](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#mapping-dbdgroup-sensors-to-netcdf-variables)
++ [Writing Profile NetCDF Files](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#writing-profile-netcdf-files)
++ [ERDDAP Catalog Configuration](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#erddap-catalog-configuration)
 
 ##Loading Glider Data Sets##
 
@@ -96,7 +96,7 @@ Once we've got the data set loaded, we need to export it to a structured array u
     
 The return value is a structured array in which each element of the array is a single profile from the deployment.
 
-##Mapping DbdGroup Sensors to NetCDF Variables##
+##Mapping Glider Sensors to NetCDF Variables##
 
 ##Writing Profile NetCDF Files##
 
