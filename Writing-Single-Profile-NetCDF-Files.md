@@ -180,6 +180,6 @@ Here's what the structure of the __meta__ and __vars__ fields look like, respect
 
 Now that we've got the glider data appropriately mapped to the NetCDF file schema, it's time to write some NetCDF files.
 
-##Writing Profile NetCDF Files##
+##Writing Profile NetCDF Files [top](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#contents)##
 
 ##ERDDAP Catalog Configuration##
