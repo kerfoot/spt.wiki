@@ -123,7 +123,9 @@ This data structure will be used to map native glider or __DbdGroup__ sensor nam
 
 We're going to create a very simple NetCDF File to represent a single profile from the glider dataset.  The [CDL](http://www.unidata.ucar.edu/software/netcdf/docs/netcdf/CDL-Syntax.html) description of this format is [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl).
 
-The toolbox contains a routine, [getIoosGliderFlatNcSensorMappings](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/getIoosGliderFlatNcSensorMappings.m), that returns a structured array mapping the NetCDF variables in our schema to the sensors available in the __pStruct__ structured array we created in the previous step.  This routine currently contains the default list of sensors that may be selected for mapping to each NetCDF variable and may be modified in the event that new sensors resulting from some level of QA/QC, for example.  Here's an example of it's use:
+We can use [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) to create a data structure containing the sensors we want to include mapped to the appropriate NetCDF files.  Internally, it calls [getIoosGliderFlatNcSensorMappings](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/getIoosGliderFlatNcSensorMappings.m), which returns a structured array mapping the NetCDF variables in our schema to the sensors available in the __pStruct__ structured array we created in the previous step.  This routine currently contains the default list of sensors that may be selected for mapping to each NetCDF variable and may be modified in the event that new sensors resulting from some level of QA/QC, for example.  
+
+Here's an example of the use of [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m):
 
     >> trajectoryTs = datenum(2013,11,10,14,0,0)
     
@@ -131,7 +133,7 @@ The toolbox contains a routine, [getIoosGliderFlatNcSensorMappings](https://gith
     
               735548.583333333
     
-    >> ncStruct = selectIoosGliderFlatNcSensors(pStruct, trajectoryTs)
+    >> ncStruct = mapIoosGliderFlatNcSensors(pStruct, trajectoryTs)
     
     ncStruct = 
     
@@ -141,7 +143,7 @@ The toolbox contains a routine, [getIoosGliderFlatNcSensorMappings](https://gith
         meta
         vars
 
-The input arguments to [selectIoosGliderFlatNcSensors](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/getIoosGliderFlatNcSensorMappings.m) are the profiles structure array we created using the __DbdGroup.toProfiles__ method and a Matlab [datenum](http://www.mathworks.com/help/matlab/ref/datenum.html) number specifying the deployment start date.  The return value, __ncStruct__, is a structured array containing 3 fields:
+The input arguments to [mapIoosGliderFlatNcSensors](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) are the profiles structure array we created using the __DbdGroup.toProfiles__ method and a Matlab [datenum](http://www.mathworks.com/help/matlab/ref/datenum.html) number specifying the deployment start date.  The return value, __ncStruct__, is a structured array containing 3 fields:
 
 + __profile_id__: Sequential profile number corresponding to the element index
 + __meta__: a structured array containing metadata about the profile
@@ -178,8 +180,45 @@ Here's what the structure of the __meta__ and __vars__ fields look like, respect
         sensor
         data
 
-Now that we've got the glider data appropriately mapped to the NetCDF file schema, it's time to write some NetCDF files.
+Now that we've got the glider sensor data mapped to the NetCDF file variable schema, it's time to write some NetCDF files.
 
 ##Writing Profile NetCDF Files##
+
+The [NetCDF file format](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) we're using stores all sensor data records from a single profile into one NetCDF file.  This file specification is used by the [IOOS National Glider Data Assembly Center](http://gliders.ioos.us) to collect and aggregate individual profiles from a glider deployment into a single data set containing all data from the specified deployment.  Once aggregated, access to the deployment data set is relatively simple and can be searched a retrieved by time, geographic location, depth and sensor name.  The aggregation is done using [NOAA's](http://www.noaa.gov) Environmental Research Division's Data Access Program ([ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/index.html)).
+
+This toolbox provides a function, [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m), that takes a single element from the data structure created using [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) and writes the corresponding NetCDF file.  Let's first take a look at the doco for this routine:
+
+    >> help writeIoosGliderFlatNc
+      outFile = writeIoosGliderFlatNc(pStruct[,varargin])
+     
+      Accepts a single profile contained in pStruct, returned from 
+      mapIoosGliderFlatNcSensors.m, and writes a NetCDF file conforming to
+      the IOOS National Glider Data Assembly Standard Specification, version 2.
+     
+      Options:
+      'clobber', [true or false]: by default, existing NetCDF files are not 
+        overwritten.  Set to true to overwrite existing files.
+      'schema', STRUCT: structured array mapping global NetCDF file
+        attributes to values.  If not specified, default values are taken from 
+        the NetCDF template file.
+      'outfile', STRING: the NetCDF filename is constructed from the .meta
+        field.  Use this option to specify a custom filename.
+      'outdirectory', STRING: NetCDF files are written to the current working
+        directory.  Use this option to specify an alternate path.
+     
+      See also mapIoosGliderFlatNcSensors getIoosGliderFlatNcSensorMappings loadNcJsonSchema
+
+By default, the routine creates a new NetCDF file in the current working directory assuming it doesn't already exist.  There are a few options that can be used to modify this behavior as well as the NetCDF file that is written.  Three of them, __clobber__, __outfile__ and __outdirectory__ are self-explanatory.  The second option displayed in __schema__ and the value for the option is a structured array defining the internal structure and content of the NetCDF file.  The format of the structured array is that returned by Matlab's [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html) routine.  Let's take a closer look at the how's and why's of it's use.
+
+One of the strong points of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file format is it's ability to thoroughly describe the metadata associated with the data contents of the file.  This is done primarily through the use of [global and variable](https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Attributes.html) attributes.  For simplicity, [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) uses an empty NetCDF template file to construct an empty file and then writes the sensor data to the file.  The downside of this is that the global and variable attributes from the template file are written to the file which can result in incorrect descriptions of the file's contents.
+
+The __schema__ option to [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) allows us to specify both the global and variable attributes for the current data set by overwriting the default values.  There are 2 ways to create the value passed to the __schema__ option:
+
+1. Use [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html) to create the structured array describing the file's contents
+2. Use the included [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to parse a JSON file that contains the attributes and return it as a structured array with the same structure as that returned by [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html).
+
+I wrote and included [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to add the ability to describe the file's metadata using [Javascript Object Notation](http://en.wikipedia.org/wiki/JSON) due to the popularity of [JSON](http://www.json.org/) as a data exchange format for the web.  It's also a format that is easily created and modified in a number of other popular programming languages, particularly [Python](http://www.python.org).
+
+An example of the JSON data object can be seen [here]() and used as a template for creating your own customized file metadata.
 
 ##ERDDAP Catalog Configuration##
