@@ -310,7 +310,9 @@ The __schema__ option to [writeIoosGliderFlatNc.m](https://github.com/kerfoot/sp
 
 I wrote and included [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to provide the option of describing the file's metadata using [Javascript Object Notation](http://en.wikipedia.org/wiki/JSON) due to the popularity of [JSON](http://www.json.org/) as a data exchange format for the web.  It's also a format that is easily created and modified in a number of other popular programming languages, particularly [Python](http://www.python.org).
 
-An example of the JSON data object can be seen [here]() and used as a template for creating your own customized file metadata.  I will typically create a copy of this file and then then modify the contents to reflect the data set.  The next step is to pass the file to [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to return a Matlab structured array.  Here's how it's done:
+An example of the JSON data object can be seen [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/json/IOOS_Glider_NetCDF_Flat_v1.0.pretty.json) and used as a template for creating your own customized file metadata.  This toolbox also contains a python script, [ncSchema2json.py](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/ncSchema2json.py) that will generate the JSON object from the [IOOS_Glider_NetCDF_Flat_v1.0.nc](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.nc) template.
+
+I will typically create a copy of this file and then then modify the contents to reflect the data set.  The next step is to pass the file to [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to return a Matlab structured array.  Here's how it's done in Matlab:
 
     >> pwd
     
