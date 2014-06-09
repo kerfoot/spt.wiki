@@ -236,7 +236,7 @@ Here's an example of the use of [mapIoosGliderFlatNcSensors.m](https://github.co
 
 The input arguments to [mapIoosGliderFlatNcSensors](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) are the profiles structure array we created using the __DbdGroup.toProfiles__ method and a Matlab [datenum](http://www.mathworks.com/help/matlab/ref/datenum.html) number specifying the deployment start date.  The return value, __ncStruct__, is a structured array containing 3 fields:
 
-+ __profile_id__: Sequential profile number corresponding to the element index
++ __profile_id__: Sequential profile number corresponding to the element index.  This field must contain a numeric scalar in order for a NetCDF file to be written.  It's also a variable in the NetCDF file (ie: contained in the __ncStruct.vars__ structured array, and the value stored in __ncStruct.vars__ is written to the NetCDF file.
 + __meta__: a structured array containing metadata about the profile
 + __vars__: a structured array in which each element describe a NetCDF variable, it's corresponding native glider sensor and the 1-D data array
 
@@ -276,6 +276,8 @@ Now that we've got the glider sensor data mapped to the NetCDF file variable sch
 ##Writing Profile NetCDF Files##
 
 The [NetCDF file format](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) we're using stores all sensor data records from a single profile into one NetCDF file.  This file specification is used by the [IOOS National Glider Data Assembly Center](http://gliders.ioos.us) to collect and aggregate individual profiles from a glider deployment into a single data set containing all data from the specified deployment.  Once aggregated, access to the deployment data set is relatively simple and can be searched a retrieved by time, geographic location, depth and sensor name.  The aggregation is done using [NOAA's](http://www.noaa.gov) Environmental Research Division's Data Access Program ([ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/index.html)).
+
+Before we get to NetCDF file creation, I want to mention an __important__ point regarding this file specification.  As mentioned before, the file format specification represents a single profile contained in the deployment dataset.  In fact, the specification contains a __profile_id__ variable that is a numeric scalar representing the profile number.  As such, this number must be unique to the data set.  If it's not unique, the ERDDAP aggregation will fail.  For example, if you have 10 profiles that you want to write NetCDF files for, the __ncStruct.vars__ element representing the __profile__ variable must contain a value that is unique, ie: 1,2,3,4,5,6,7,8,9 or 10.
 
 This toolbox provides a function, [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m), that takes a single element from the data structure created using [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) and writes the corresponding NetCDF file.  Let's first take a look at the doco for this routine:
 
