@@ -10,7 +10,7 @@ In this post, we'll walk through the process for using [SPT](https://github.com/
 
 ##Loading Glider Data Sets##
 
-Real-time and delayed mode Slocum glider data sets are processed using the [Slocum Power Tools](https://github.com/kerfoot/spt) toolbox and the [DbdGroup](https://github.com/kerfoot/spt/wiki/DbdGroup-Class-Examples) instances are saved to disk.  This class defines methods for exporting the resulting data sets to a number of data structures.  We'll be using the __DbdGroup.toProfiles__ method to create a structured array in which each element of the array contains an individual profile from the data set.
+We'll be using nad instance of the [DbdGroup] class and the instance's __toProfiles()__ method to create a structured array in which each element of the array represents an individual profile from the data set.
 
 Let's load a dataset and get started:
 
