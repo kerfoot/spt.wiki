@@ -10,7 +10,7 @@ In this post, we'll walk through the process for using [SPT](https://github.com/
 
 ##Loading Glider Data Sets##
 
-We'll be using an instance of the [DbdGroup] class and the instance's __toProfiles()__ method to create a structured array in which each element of the array represents an individual profile from the data set.
+We'll be using an instance of the [DbdGroup](https://github.com/kerfoot/spt/blob/master/classes/%40DbdGroup/DbdGroup.m) class and the instance's __toProfiles()__ method to create a structured array in which each element of the array represents an individual profile from the data set.
 
 Let's load a dataset and get started:
 
