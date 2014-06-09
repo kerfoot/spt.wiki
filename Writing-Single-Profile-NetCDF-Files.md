@@ -123,7 +123,98 @@ This data structure will be used to map native glider or __DbdGroup__ sensor nam
 
 We're going to create a very simple NetCDF File to represent a single profile from the glider dataset.  The [CDL](http://www.unidata.ucar.edu/software/netcdf/docs/netcdf/CDL-Syntax.html) description of this format is [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl).
 
-We can use [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) to create a data structure containing the sensors we want to include mapped to the appropriate NetCDF files.  Internally, it calls [getIoosGliderFlatNcSensorMappings](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/getIoosGliderFlatNcSensorMappings.m), which returns a structured array mapping the NetCDF variables in our schema to the sensors available in the __pStruct__ structured array we created in the previous step.  This routine currently contains the default list of sensors that may be selected for mapping to each NetCDF variable and may be modified in the event that new sensors resulting from some level of QA/QC, for example.  
+We can use [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) to create a data structure containing the sensors we want to include mapped to the appropriate NetCDF files.  Internally, it calls [getIoosGliderFlatNcSensorMappings](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/getIoosGliderFlatNcSensorMappings.m), which returns a structured array mapping the NetCDF variables in our schema to the sensors available in the __pStruct__ structured array we created in the previous step.  This routine currently contains the default list of sensors that may be selected for mapping to each NetCDF variable and may be modified in the event that new sensors resulting from some level of QA/QC, for example.  Here's what the return value looks like:
+
+    >> sensorMap = getIoosGliderFlatNcSensorMappings
+    
+    sensorMap = 
+    
+                time: {3x1 cell}
+                 lat: {2x1 cell}
+                 lon: {2x1 cell}
+            pressure: {3x1 cell}
+               depth: {2x1 cell}
+         temperature: {3x1 cell}
+        conductivity: {3x1 cell}
+            salinity: {'drv_sea_water_salinity'}
+             density: {'drv_sea_water_density'}
+                   u: {3x1 cell}
+                   v: {3x1 cell}
+             time_uv: {}
+              lat_uv: {}
+              lon_uv: {}
+          profile_id: {}
+        profile_time: {}
+         profile_lat: {}
+         profile_lon: {}
+          trajectory: {}  
+
+Let's take a closer look at the __time__ field and how [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m) uses the list of available sensors to select the appropriate data array. [getIoosGliderFlatNcSensorMappings](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/getIoosGliderFlatNcSensorMappings.m) is called internally by [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m), but it's worth looking at how the sensor mapping is done:
+
+    >> sensorMap.time
+    
+    ans = 
+    
+        'timestamp'
+        'drv_sci_m_present_time_datenum'
+        'drv_m_present_time_datenum'
+    
+The order of the sensors contained in the cell array is used to select the first valid time sensor from __pStruct__.  In this case __timestamp__ is contained in pStruct(1):
+
+    >> pStruct(1)
+    
+    ans = 
+    
+                                         meta: [1x1 struct]
+                                    timestamp: [35x1 double] << SENSOR FOUND
+                                        depth: [35x1 double]
+                     drv_distance_along_track: [35x1 double]
+                                 drv_latitude: [35x1 double]
+                                drv_longitude: [35x1 double]
+                                drv_m_gps_lat: [35x1 double]
+                                drv_m_gps_lon: [35x1 double]
+                   drv_m_present_time_datenum: [35x1 double]
+                               drv_m_pressure: [35x1 double]
+                                   drv_proDir: [35x1 double]
+                                  drv_proInds: [35x1 double]
+               drv_sci_m_present_time_datenum: [35x1 double]
+                       drv_sci_water_pressure: [35x1 double]
+                        drv_sea_water_density: [35x1 double]
+        drv_sea_water_electrical_conductivity: [35x1 double]
+          drv_sea_water_potential_temperature: [35x1 double]
+                       drv_sea_water_salinity: [35x1 double]
+                    drv_sea_water_temperature: [35x1 double]
+               drv_speed_of_sound_in_seawater: [35x1 double]
+                                   m_altitude: [35x1 double]
+                                  m_avg_speed: [35x1 double]
+                               m_battery_inst: [35x1 double]
+                              m_coulomb_amphr: [35x1 double]
+                                 m_de_oil_vol: [35x1 double]
+                             m_final_water_vx: [35x1 double]
+                             m_final_water_vy: [35x1 double]
+                                    m_gps_lat: [35x1 double]
+                                    m_gps_lon: [35x1 double]
+                                 m_hdg_derror: [35x1 double]
+                                 m_hdg_ierror: [35x1 double]
+                                        m_lat: [35x1 double]
+                                        m_lon: [35x1 double]
+                                      m_pitch: [35x1 double]
+                               m_present_time: [35x1 double]
+                                   m_pressure: [35x1 double]
+                                       m_roll: [35x1 double]
+                                 m_science_on: [35x1 double]
+                        m_tot_num_inflections: [35x1 double]
+                                     m_vacuum: [35x1 double]
+                                m_water_depth: [35x1 double]
+                                   m_water_vx: [35x1 double]
+                                   m_water_vy: [35x1 double]
+                              sci_m_disk_free: [35x1 double]
+                           sci_m_present_time: [35x1 double]
+                               sci_water_cond: [35x1 double]
+                           sci_water_pressure: [35x1 double]
+                               sci_water_temp: [35x1 double]
+    
+So the corresponding data array is used for the NetCDF __time__ variable.  If __timestamp__ was not found in the profile element, the function next looks for __drv_sci_m_present_time_datenum__ and uses that data array, if found.  If not, the function finally looks for __drv_m_present_time_datenum__.
 
 Here's an example of the use of [mapIoosGliderFlatNcSensors.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/bin/mapIoosGliderFlatNcSensors.m):
 
