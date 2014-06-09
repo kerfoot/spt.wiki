@@ -1,5 +1,7 @@
 > [Wiki](https://github.com/kerfoot/spt/wiki) ▸ [Cookbook](https://github.com/kerfoot/spt/wiki/cookbook) ▸ **Writing Single Profile NetCDF Files**
 
+In this post, we'll walk through the process for using [SPT](https://github.com/kerfoot/spt) to write single profile [NetCDF](http://en.wikipedia.org/wiki/NetCDF) files the conform to the specifications recommended by the [IOOS National Glider Data Assembly Center](https://github.com/IOOSProfilingGliders/Real-Time-File-Format).
+
 #Contents#
 + [Loading Glider Data Sets](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#loading-glider-data-sets)
 + [Mapping Glider Sensors to NetCDF Variables](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#mapping-glider-sensors-to-netcdf-variables)
