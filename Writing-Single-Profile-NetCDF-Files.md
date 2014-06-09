@@ -305,11 +305,42 @@ One of the strong points of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) fi
 
 The __schema__ option to [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) allows us to specify both the global and variable attributes for the current data set by overwriting the default values.  There are 2 ways to create the value passed to the __schema__ option:
 
-1. Use [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html) to create the structured array describing the file's contents
+1. Use [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html) to create the structured array describing the file's contents and then modify the global and variable attributes.
 2. Use the included [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to parse a JSON file that contains the attributes and return it as a structured array with the same structure as that returned by [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html).
 
-I wrote and included [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to add the ability to describe the file's metadata using [Javascript Object Notation](http://en.wikipedia.org/wiki/JSON) due to the popularity of [JSON](http://www.json.org/) as a data exchange format for the web.  It's also a format that is easily created and modified in a number of other popular programming languages, particularly [Python](http://www.python.org).
+I wrote and included [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to provide the option of describing the file's metadata using [Javascript Object Notation](http://en.wikipedia.org/wiki/JSON) due to the popularity of [JSON](http://www.json.org/) as a data exchange format for the web.  It's also a format that is easily created and modified in a number of other popular programming languages, particularly [Python](http://www.python.org).
 
-An example of the JSON data object can be seen [here]() and used as a template for creating your own customized file metadata.
+An example of the JSON data object can be seen [here]() and used as a template for creating your own customized file metadata.  I will typically create a copy of this file and then then modify the contents to reflect the data set.  The next step is to pass the file to [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to return a Matlab structured array.  Here's how it's done:
+
+    >> pwd
+    
+    ans =
+    
+    ./ncJson
+
+    >> ls -l
+    total 64
+    -rw-r--r-- 1 kerfoot scott 57422 Jun  6 11:36 ru29-401.nc.json
+
+    >> ncSchema = loadNcJsonSchema('./ru29-401.nc.json')
+    
+    ncSchema = 
+    
+        Dimensions: [1x2 struct]
+        Attributes: [1x33 struct]
+         Variables: [1x37 struct]
+    
+Regardless of which of these 2 options are used to create the schema object (__ncSchema__), the object is passed to [writeIoosGliderFlatNc]() via the __clobber__ option.  Remember that [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) writes a single NetCDF file representing a single profile, so we must specify the profile element we'd like to operate on:
+
+    >> outFile = writeIoosGliderFlatNc(ncStruct(1), 'clobber', true, 'schema', ncSchema, 'outdirectory', '/tmp')
+    Clobbering existing file: /tmp/ru29-20131110T1417.nc
+    
+    outFile =
+    
+    /tmp/ru29-20131110T1417.nc
+
+This file conforms to the file format specification described [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) an contains the global and variable attributes described in the __ncSchema__ object passed via the __clobber__ option.
+
+That's all there is to it!
 
 ##ERDDAP Catalog Configuration##
