@@ -117,7 +117,7 @@ The return value is a structured array in which each element of the array is a s
                  lonLat: [-14.4442897142857 -7.86986685714286]
               direction: 'd'
 
-The remaining fields are 1-D arrays containing all of the available sensors.  These fields will vary depending on the glider's science payload configuration.  Two fields (__time__ and __depth__) are always present and contain the values from the sensors specified in each __Dbd__ instance of the __DbdGroup.dbds__ array via the __Dbd.timestampSensor__ and __Dbd.depthSensor__, respectively.
+The remaining fields are 1-D arrays containing all of the available sensor data.  These fields will vary depending on the glider's science payload configuration.  Two fields (__timestamp__ and __depth__) are always present and are aliases for the sensors specified in each __Dbd__ instance of the __DbdGroup.dbds__ array via the __Dbd.timestampSensor__ and __Dbd.depthSensor__, respectively.
 
 This data structure will be used to map native glider or __DbdGroup__ sensor names to their NetCDF file equivalents.
 
