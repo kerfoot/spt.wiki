@@ -36,3 +36,8 @@ Clone the toolbox or [download](https://github.com/kerfoot/spt/archive/master.zi
         Routines for manipulating glider data
     vis/
         Plotting routines
+
+A couple of additional external toolboxes are also required:
+
++ __SPT__ contains routines for parsing JSON objects in order to specify NetCDF global and file attributes.  These routines require the [JSONLab](http://iso2mesh.sourceforge.net/cgi-bin/index.cgi?jsonlab) toolbox.
++ __SPT__ currently uses the [CSIRO Matlab EOS-80 Seawater Toolbox](http://www.cmar.csiro.au/datacentre/ext_docs/seawater.htm) to calculate derived sea water properties from measured sensors.  This toolbox has been declared obsolete in favor of the [Gibbs SeaWater Oceanographic Toolbox](http://www.teos-10.org/software.htm), but I have yet to integrate this toolbox.  For now, install the [CSIRO Matlab EOS-80 Seawater Toolbox](http://www.cmar.csiro.au/datacentre/ext_docs/seawater.htm) toolbox.
