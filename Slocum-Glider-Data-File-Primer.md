@@ -46,6 +46,8 @@ File Structure
 Processing
 ==========
 
+<b>IMPORTANT</b>: I've written a shell script that wraps the executables detailed below and greatly simplifies the file renamining, conversion and merging detailed below.  You can find it [here](https://github.com/kerfoot/slocum).  The following discussion is a thorough discussion of the tools that are provided by TWRC if you choose to go this route on your own.
+
 The following utilities are provided by TWRC for renaming, decoding, filtering and merging binary data files to their ascii equivalents:
 
 1. __rename_dbd_files__: renames to 8.3 filename to it's more informative format
