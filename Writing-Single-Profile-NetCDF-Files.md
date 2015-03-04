@@ -12,7 +12,6 @@ which provides a convenient and relatively painless way to write NetCDF files fo
 + [Loading Glider Data Sets](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#loading-glider-data-sets)
 + [Mapping Glider Sensors to NetCDF Variables](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#mapping-glider-sensors-to-netcdf-variables)
 + [Writing Profile NetCDF Files](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#writing-profile-netcdf-files)
-+ [ERDDAP Catalog Configuration](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#erddap-catalog-configuration)
 
 ##Loading Glider Data Sets##
 
@@ -357,5 +356,3 @@ Regardless of which of these 2 options are used to create the schema object (__n
 This file conforms to the file format specification described [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) an contains the global and variable attributes described in the __ncSchema__ object passed via the __clobber__ option.
 
 That's all there is to it!
-
-##ERDDAP Catalog Configuration##
