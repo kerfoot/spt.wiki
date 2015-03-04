@@ -315,36 +315,31 @@ By default, the routine creates a new NetCDF file in the current working directo
 
 One of the strengths of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file format is it's ability to be a fully self-contained and self-describing file.  This is accomplished through the use of [global and variable](https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Attributes.html) attributes.  
 
-[writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) uses a NetCDF template file to construct an empty file and then writes the sensor data to the file.  The downside of this is that the global and variable attributes from the template file are written to the file which may result in incorrect descriptions of the file's metadata and variables.  The __schema__ option to [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) allows us to specify both the global and variable attributes for the current data set by overwriting the default values.  There are 2 ways to create the value passed to the __schema__ option:
+[writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) uses a NetCDF template file to construct an empty file and then writes the sensor data to the file.  The downside of this is that the global and variable attributes from the template file are written to the file which may result in incorrect descriptions of the file's metadata and variables.  The __schema__ option to [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) allows us to specify both the global and variable attributes for the current data set by overwriting the default values.  
 
-1. Use [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html) to create the structured array describing the file's contents and then modify the global and variable attributes.
-2. Use the included [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to parse a JSON file that contains the attributes and return it as a structured array with the same structure as that returned by [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html).
+The most painless, accurate and configurable way to do this is as follows:
 
-The [SPT](http://github.com/kerfoot/spt) toolbox contains [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to provide the option of describing the file's metadata using [Javascript Object Notation](http://en.wikipedia.org/wiki/JSON).  The [JSON](http://www.json.org) was chosen primarily due to the popularity as a data exchange format for the web.  It's easily created and modified in a number of other popular programming languages, particularly [Python](http://www.python.org).
+1. Copy the [CDL](https://raw.githubusercontent.com/kerfoot/spt/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_v2.0.cdl) representation of a template file to a directory.
+2. Open the CDL template in a text editor and modify the global and variable attributes to reflect the proper metadata and attribution.
+3. Use [ncgen](http://www.unidata.ucar.edu/software/netcdf/docs/netcdf/ncgen.html) to create an empty NetCDF4 file containing the description provided by the CDL file.  This is done from the command line using:
 
-An example of the JSON data object parsed by [ncSchema2json.py](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/ncSchema2json.py) can be seen [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/json/IOOS_Glider_NetCDF_Flat_v1.0.pretty.json) and used as a template for creating your own customized file metadata.  This toolbox also contains a python script, [ncSchema2json.py](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/ncSchema2json.py) which creates the JSON object from the [IOOS_Glider_NetCDF_Flat_v1.0.nc](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.nc) template.
+        > ncgen -k 4 -o MY_GLIDER_TEMPLATE.nc MY_GLIDER_TEMPLATE.cdl
 
-I typically create a copy of this file and then then modify the contents to reflect the data set.  The next step is to pass the file to [loadNcJsonSchema.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/util/loadNcJsonSchema.m) to return a Matlab structured array.  Here's how it's done in Matlab:
+This will create a file, <b>MY_GLIDER_TEMPLATE.nc</b> whos structure can be loaded into a Matlab structured array:
 
-    >> pwd
-    
-    ans =
-    
-    ./ncJson
-
-    >> ls -l
-    total 64
-    -rw-r--r-- 1 kerfoot scott 57422 Jun  6 11:36 ru29-401.nc.json
-
-    >> ncSchema = loadNcJsonSchema('./ru29-401.nc.json')
+    >> ncSchema = ncinfo('/tmp/MY_GLIDER_TEMPLATE.nc')
     
     ncSchema = 
     
+          Filename: '/tmp/MY_GLIDER_TEMPLATE.nc'
+              Name: '/'
         Dimensions: [1x2 struct]
-        Attributes: [1x33 struct]
-         Variables: [1x37 struct]
+         Variables: [1x38 struct]
+        Attributes: [1x34 struct]
+            Groups: []
+            Format: 'netcdf4_classic'
     
-Regardless of which of these 2 options are used to create the schema object (__ncSchema__), the object is passed to [writeIoosGliderFlatNc]() via the __clobber__ option.  Remember that [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) writes a single NetCDF file representing a single profile, so we must specify the profile element we'd like to operate on:
+This object can then be passed to [writeIoosGliderFlatNc]() via the __schema__ option.  Remember that [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) writes a single NetCDF file representing a single profile, so we must specify the profile element we'd like to operate on:
 
     >> outFile = writeIoosGliderFlatNc(ncStruct(1), 'clobber', true, 'schema', ncSchema, 'outdirectory', '/tmp')
     Clobbering existing file: /tmp/ru29-20131110T1417.nc
@@ -353,6 +348,6 @@ Regardless of which of these 2 options are used to create the schema object (__n
     
     /tmp/ru29-20131110T1417.nc
 
-This file conforms to the file format specification described [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) an contains the global and variable attributes described in the __ncSchema__ object passed via the __clobber__ option.
+This file conforms to the file format specification described [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) an contains the global and variable attributes described in the __ncSchema__ object passed via the __schema__ option.
 
-That's all there is to it!
+Once the files have been written, they may then be submitted to the [IOOS NGDAC](https://github.com/ioos/ioosngdac) after registered as data provider.  Details on the file submission process can be found <b>[here](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)</b>
