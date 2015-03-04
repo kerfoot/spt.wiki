@@ -18,7 +18,7 @@ which provides a convenient and relatively painless way to write NetCDF files fo
 
 We'll be using an instance of the [DbdGroup](https://github.com/kerfoot/spt/blob/master/classes/%40DbdGroup/DbdGroup.m) class and the instance's __toProfiles()__ method to create a structured array in which each element of the array represents an individual profile from the data set.
 
-Let's load a dataset and get started:
+Let's load the <b>DbdGroup</b> and get started:
 
     >> load ./deployments-test/2013/ru29-401/ru29-401_DbdGroup_sci-qc0.mat
     >> dgroup
