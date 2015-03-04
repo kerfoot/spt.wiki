@@ -1,6 +1,6 @@
 > [Wiki](https://github.com/kerfoot/spt/wiki) ▸ [Cookbook](https://github.com/kerfoot/spt/wiki/cookbook) ▸ **Writing Single Profile NetCDF Files**
 
-In this post, we'll walk through the process for using [SPT](https://github.com/kerfoot/spt) to write single profile [NetCDF](http://en.wikipedia.org/wiki/NetCDF) files suitable for submission to the [IOOS National Glider Data Assembly Center](https://github.com/ioos/ioosngdac).
+In this post, we'll walk through the process of writing single profile [NetCDF](http://en.wikipedia.org/wiki/NetCDF) files suitable for submission to the [IOOS National Glider Data Assembly Center](https://github.com/ioos/ioosngdac).
 
 #Contents#
 + [Loading Glider Data Sets](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#loading-glider-data-sets)
