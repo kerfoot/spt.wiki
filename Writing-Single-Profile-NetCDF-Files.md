@@ -6,12 +6,13 @@ The following is a detailed discussion of the entire process.  This process has 
 
 <b>[DbdGroup2IoosNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/DbdGroup2IoosNc.m)</b>
 
-which provides a convenient and relatively painless way to write NetCDF files for profiles contained in a <b>DbdGroup</b> instance.  However, I recommend a careful reading of the following for understanding of what's going on under the hood.
+which provides a convenient and relatively painless way to write NetCDF files for profiles contained in a <b>DbdGroup</b> instance.  However, I recommend a careful reading of the following for understanding of what's going on under the hood.  With that said, documentation on the scripts usage can be found <b>[here]()</b>.
 
 #Contents#
 + [Loading Glider Data Sets](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#loading-glider-data-sets)
 + [Mapping Glider Sensors to NetCDF Variables](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#mapping-glider-sensors-to-netcdf-variables)
 + [Writing Profile NetCDF Files](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files#writing-profile-netcdf-files)
++ [DbdGroup2IoosNc: Automating the Process](#dbdgroup2ioosnc)
 
 ##Loading Glider Data Sets##
 
@@ -350,4 +351,6 @@ This object can then be passed to [writeIoosGliderFlatNc]() via the __schema__ o
 
 This file conforms to the file format specification described [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) an contains the global and variable attributes described in the __ncSchema__ object passed via the __schema__ option.
 
-Once the files have been written, they may then be submitted to the [IOOS NGDAC](https://github.com/ioos/ioosngdac) after registered as data provider.  Details on the file submission process can be found <b>[here](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)</b>
+Once the files have been written, they may then be submitted to the [IOOS NGDAC](https://github.com/ioos/ioosngdac) after registered as data provider.  Details on the file submission process can be found <b>[here](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)</b>.
+
+##DbdGroup2IoosNc##
