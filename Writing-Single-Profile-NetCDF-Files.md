@@ -308,7 +308,7 @@ This toolbox provides a function, [writeIoosGliderFlatNc.m](https://github.com/k
         directory.  Use this option to specify an alternate path.
       'mode', STRING: the state of the dataset, which can be either 'rt' for
         real-time (i.e.: sbd/tbd  files) or 'delayed' for a recovered dataset (i.e.:
-        dbd/ebd files).
+        dbd/ebd files).  Default is rt.
      
       See also mapIoosGliderFlatNcSensors getIoosGliderFlatNcSensorMappings loadNcJsonSchema
 
