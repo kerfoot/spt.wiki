@@ -126,7 +126,7 @@ Notice that number of indexed profiles has changed from 30 to 0.  Why?  Since th
     >> dbd.plotSampleMap();
 ![ru22-2013-271-0-0-sbd_sampleMap-sci_m_present_time](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22-2013-271-0-0-sbd_sampleMap-sci_m_present_time.png)
 
-What happened?  All we did was change the __Dbd.timestampSensor__ property.  This is a striking example of how selection of the __Dbd__ instance __timestmap__ and __depth__ sensor affects data set integrity.  In the first example, we're using __drv_m_present_time_datenum__ and using __drv_sci_m_present_time_datenum__ in the second.  Here's the explanation: __m_present_time__ is measured on the flight controller, which writes __sbd__ files, and __sci_m_present_time__ is measured on the science controller, which writes __tbd__ files.  These 2 files are then transferred to shore and manually merged.  All __sci__ sensors are also measured on the science controller while the rest of the sensors are measured on the flight controller.  Differences in sampling strategy employed by the glider operator as well as the glider's timestamping result in significantly different results.
+What happened?  All we did was change the __Dbd.timestampSensor__ property.  This is a striking example of how selection of the __Dbd__ instance __timestamp__ and __depth__ sensor affects data set integrity.  In the first example, we're using __drv_m_present_time_datenum__ and using __drv_sci_m_present_time_datenum__ in the second.  Here's the explanation: __m_present_time__ is measured on the flight controller, which writes __sbd__ files, and __sci_m_present_time__ is measured on the science controller, which writes __tbd__ files.  These 2 files are then transferred to shore and manually merged.  All __sci__ sensors are also measured on the science controller while the rest of the sensors are measured on the flight controller.  Differences in sampling strategy employed by the glider operator as well as the glider's timestamping result in significantly different results.
 
 Let's take a look at how this affects the depth time-series profile indexing.  First, we'll use a __timestamp__ and __depth__ sensor from the flight controller and plot the depth time-series:
 
@@ -166,12 +166,12 @@ Let's take a look at how this affects the depth time-series profile indexing.  F
              hasBoundingGps: 1
                     scratch: []
     
-    >> dbd.plotSampleMap();
+    >> dbd.plotYo();
 
 Here's the plot:
 ![ru22-2013-271-0-0-sbd_yoProfile-flight](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22-2013-271-0-0-sbd_yoProfile-flight.png)
 
-Now, let's use science controller __timestmap__ and __depth__ sensors:
+Now, let's use science controller __timestamp__ and __depth__ sensors:
 
     >> dbd.timestampSensor = 'drv_sci_m_present_time_datenum';
     >> dbd.depthSensor = 'drv_sci_water_pressure'
@@ -209,7 +209,7 @@ Now, let's use science controller __timestmap__ and __depth__ sensors:
              hasBoundingGps: 1
                     scratch: []
     
-    >> dbd.plotSampleMap();
+    >> dbd.plotYo();
 
 Here's the plot:
 ![ru22-2013-271-0-0-sbd_yoProfile-science](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22-2013-271-0-0-sbd_yoProfile-science.png)
