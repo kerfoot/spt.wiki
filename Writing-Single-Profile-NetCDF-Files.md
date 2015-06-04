@@ -299,7 +299,7 @@ This toolbox provides a function, [writeIoosGliderFlatNc.m](https://github.com/k
       Options:
       'clobber', [true or false]: by default, existing NetCDF files are not 
         overwritten.  Set to true to overwrite existing files.
-      'schema', STRUCT: structured array mapping global NetCDF file
+      'ncschema', STRUCT: structured array mapping global NetCDF file
         attributes to values.  If not specified, default values are taken from 
         the NetCDF template file.
       'outfile', STRING: the NetCDF filename is constructed from the .meta
@@ -312,11 +312,11 @@ This toolbox provides a function, [writeIoosGliderFlatNc.m](https://github.com/k
      
       See also mapIoosGliderFlatNcSensors getIoosGliderFlatNcSensorMappings loadNcJsonSchema
 
-By default, the routine creates a new NetCDF file in the current working directory assuming it doesn't already exist.  There are a few options that can be used to modify this behavior and the resulting NetCDF file.  Three of them, __clobber__, __outfile__ and __outdirectory__ are self-explanatory.  The second option, __schema__ allows us to specify a structured array defining the global and variable attributes of the NetCDF file we want to write.  The format of the structured array is that returned by Matlab's [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html) routine.  Let's take a closer look at the how's and why's of it's use.
+By default, the routine creates a new NetCDF file in the current working directory assuming it doesn't already exist.  There are a few options that can be used to modify this behavior and the resulting NetCDF file.  Three of them, __clobber__, __outfile__ and __outdirectory__ are self-explanatory.  The second option, __ncschema__ allows us to specify a structured array defining the global and variable attributes of the NetCDF file we want to write.  The format of the structured array is that returned by Matlab's [ncinfo](http://www.mathworks.com/help/matlab/ref/ncinfo.html) routine.  Let's take a closer look at the how's and why's of it's use.
 
 One of the strengths of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file format is it's ability to be a fully self-contained and self-describing file.  This is accomplished through the use of [global and variable](https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Attributes.html) attributes.  
 
-[writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) uses a NetCDF template file to construct an empty file and then writes the sensor data to the file.  The downside of this is that the global and variable attributes from the template file are written to the file which may result in incorrect descriptions of the file's metadata and variables.  The __schema__ option to [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) allows us to specify both the global and variable attributes for the current data set by overwriting the default values.  
+[writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) uses a NetCDF template file to construct an empty file and then writes the sensor data to the file.  The downside of this is that the global and variable attributes from the template file are written to the file which may result in incorrect descriptions of the file's metadata and variables.  The __ncschema__ option to [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) allows us to specify both the global and variable attributes for the current data set by overwriting the default values.  
 
 The most painless, accurate and configurable way to do this is as follows:
 
@@ -340,16 +340,16 @@ This will create a file, <b>MY_GLIDER_TEMPLATE.nc</b> whos structure can be load
             Groups: []
             Format: 'netcdf4_classic'
     
-This object can then be passed to [writeIoosGliderFlatNc]() via the __schema__ option.  Remember that [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) writes a single NetCDF file representing a single profile, so we must specify the profile element we'd like to operate on:
+This object can then be passed to [writeIoosGliderFlatNc]() via the __ncschema__ option.  Remember that [writeIoosGliderFlatNc.m](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/writeIoosGliderFlatNc.m) writes a single NetCDF file representing a single profile, so we must specify the profile element we'd like to operate on:
 
-    >> outFile = writeIoosGliderFlatNc(ncStruct(1), 'clobber', true, 'schema', ncSchema, 'outdirectory', '/tmp')
+    >> outFile = writeIoosGliderFlatNc(ncStruct(1), 'clobber', true, 'ncschema', ncSchema, 'outdirectory', '/tmp')
     Clobbering existing file: /tmp/ru29-20131110T1417.nc
     
     outFile =
     
     /tmp/ru29-20131110T1417.nc
 
-This file conforms to the file format specification described [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) an contains the global and variable attributes described in the __ncSchema__ object passed via the __schema__ option.
+This file conforms to the file format specification described [here](https://github.com/kerfoot/spt/blob/master/export/nc/IOOS/DAC/nc-template/IOOS_Glider_NetCDF_Flat_v1.0.cdl) an contains the global and variable attributes described in the __ncSchema__ object passed via the __ncschema__ option.
 
 Once the files have been written, they may then be submitted to the [IOOS NGDAC](https://github.com/ioos/ioosngdac) after registered as data provider.  Details on the file submission process can be found <b>[here](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)</b>.
 
