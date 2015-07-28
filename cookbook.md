@@ -3,6 +3,6 @@
 + [Slocum Glider Data File Primer](https://github.com/kerfoot/spt/wiki/Slocum-Glider-Data-File-Primer)
 + [Dbd Class](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples)
 + [DbdGroup Class](https://github.com/kerfoot/spt/wiki/DbdGroup-Class-Examples)
-+ [<b>dbds2DbdGroup.m</b>: High-Level DbdGroup Creation](https://github.com/kerfoot/spt/wiki/Creating-DbdGroup-Instances-using-dbds2DbdGroup)
++ [<b>dbds2DbdGroup.m</b>: High-Level DbdGroup Creation](https://github.com/kerfoot/spt/wiki/dbds2DbdGroup.m:-High-Level-DbdGroup-Creation)
 + [Exploring Glider Data with the Dbd Class](https://github.com/kerfoot/spt/wiki/Exploring-and-Visualizing-Slocum-Glider-Data:-Dbd-Class)
 + [IOOS National Glider Data Assembly Center NetCDF](https://github.com/kerfoot/spt/wiki/Writing-Single-Profile-NetCDF-Files)
