@@ -60,7 +60,7 @@ Recent versions of these utilities are available from the secure [TWRC site](htt
 
 These utilities are developed as unix-style utilities that can accept the output (STDOUT) from one utility as the input (STDIN) to the subsequent utility.  Let's take a look at how the utilities are used to convert binary data files.  
 
-###Renaming 8.3 Files###
+### Renaming 8.3 Files
 
 The following is an end to end example of renaming, decoding, merging and writing binary Slocum glider data file segment pairs to the merged ASCII equivalent.  I will also discuss the use of optional filters for modifying the contents of the resulting files and their final formats.
 
@@ -79,7 +79,7 @@ The file is renamed according to the following conventions:
 
 The Dockserver application uses this utility internally to rename all files that have been completely transferred, but can also be used from the command line.
 
-###Binary to ASCII Decoding###
+### Binary to ASCII Decoding
 
 The next step in this process is to decode each binary file to ASCII and, optionally, filter out unwanted sensors.  For __dbd__ & __ebd__ pairs, sensor filtering is often used as the majority of sensors are of no use in scientific analysis.  This must be done a per file basis and is done differently depending on whether the full file ascii header, used in the decoding, is contained in the file.  The presence or absence of this header is controlled by the __u_dbd_sensor_list_xmit_control__ (__dbd__ files) and __u_sci_dbd_sensor_list_xmit_control__ sensors.
 
@@ -171,6 +171,8 @@ This results in a file containing all of the sensors listed above (non-existent 
 After we've converted the corresponding __ebd__ file in the same manner:
 
     kerfoot-lin: tmp > ~/bin/twrc/dbd2asc -c /home/coolgroup/gliderData/glider_cache ru28-2013-197-5-0.ebd | ~/bin/twrc/dba_sensor_filter -f /home/coolgroup/auvs/auvMeta/standard_sensors.txt > ru28-2013-197-5-0.eba
+
+### Merging Flight and Science File Pairs
 
 We now need to merge the __dba__ & __eba__ pair into a single ASCII file using __dba_merge__:
 
