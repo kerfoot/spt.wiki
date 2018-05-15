@@ -2,7 +2,7 @@
 
 Discussion and examples for creating [Dbd](https://github.com/kerfoot/spt/wiki/API-Reference#classes) instances using the [Slocum Power Tools](https://github.com/kerfoot/spt) toolbox. 
 
-###Contents###
+### Contents
 + [Background](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#background)
 + [Overview](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#overview)
 + [Examples & Discussion](https://github.com/kerfoot/spt/wiki/Dbd-Class-Examples#examples--discussion)
