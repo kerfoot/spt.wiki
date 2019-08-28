@@ -69,7 +69,7 @@ Next, load a single file and create an instance of the [Dbd]() class:
 
 We see that this is segment __ru22_2013_271_0_0__ , which is an sbd file from a deployment of glider ru22.  The file contains 1,785 rows.  __drv_m_present_time_datenum__ and __drv_m_pressure__ were chosen as the default timestamp and depth/pressure sensors, repsectively and indexing of the depth time-series resulted in 30 profiles (__numProfiles__).  
 
-###Glider File Sensors###
+### Glider File Sensors
 The instance contains 73 sensors, most of which were included in the data file with a few derived (sensor names prefixed with __drv__) sensors created during instantiation.  Let's take a look at the sensor frequency using the __Dbd.plotSensorMap__ method of the instance:
 
     >> dbd.plotSensorMap();
@@ -79,7 +79,7 @@ Here's what the sensor map looks like:
 
 This plot provides a quick view of the content of each sensor data array, independent of the chosen timestamp.  Colored points denote non-NaN values.  You can see that the majority of the sensor data arrays were not logged continuously over the file time frame and that many of the __sci__ sensor values are pretty consistently reported.  
 
-###Timestamp and Depth Sensor Selection###
+### Timestamp and Depth Sensor Selection
 Now that have a rough idea of what the data set looks like, let's create a similiar plot.  This time, however, we'll plot the available sensor data with respect to the chosen timestamp which, in this case is __drv_m_present_time_datenum__:
 
 ![ru22-2013-271-0-0-sbd_sampleMap-m_present_time](http://marine.rutgers.edu/~kerfoot/pub/git-images/Dbd/ru22-2013-271-0-0-sbd_sampleMap-m_present_time.png)
@@ -216,7 +216,7 @@ Here's the plot:
 
 These images provide a clear illustration of the significance of __timestamp__ and __depth__ sensor selection on the resulting data set.
 
-###File Metadata: Profiles###
+### File Metadata: Profiles
 
 Since we ultimately want to look at water column properties, let's stick with our choices of __drv_sci_m_present_time__ and __drv_sci_water_pressure__ for __Dbd.timestampSensor__ and __Dbd.depthSensor__, respectively and start looking at profile data:
 
